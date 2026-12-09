@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>天干地支「生・剋・沖・合・害」互動心智圖</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --surface: #ffffff;
+    --surface-2: #f1ece2;
+    --border: #e3dccf;
+    --text: #2c2823;
+    --text-muted: #6b6358;
+    --shadow: 0 2px 10px rgba(44, 40, 35, 0.06);
+    --shadow-lg: 0 8px 24px rgba(44, 40, 35, 0.1);
+    --line-color: #c8bfb0;
+
+    /* 五行配色（淺色模式） */
+    --wood-bg: #e6f6ec; --wood-fg: #156e3a; --wood-bd: #86d4a5;
+    --fire-bg: #fdeaea; --fire-fg: #b42318; --fire-bd: #f5a3a3;
+    --earth-bg: #fdf4dc; --earth-fg: #9a5b08; --earth-bd: #e8c775;
+    --metal-bg: #eef2f6; --metal-fg: #475569; --metal-bd: #cbd5e1;
+    --water-bg: #e6f1fe; --water-fg: #1d4ed8; --water-bd: #93c5fd;
+
+    /* 六大關係配色 */
+    --rel-sheng: #15803d; --rel-sheng-bg: #dcfce7;
+    --rel-ke: #c2410c; --rel-ke-bg: #ffedd5;
+    --rel-chong: #be123c; --rel-chong-bg: #ffe4e6;
+    --rel-liuhe: #be185d; --rel-liuhe-bg: #fce7f3;
+    --rel-sanhe: #1d4ed8; --rel-sanhe-bg: #dbeafe;
+    --rel-liuhai: #4b5563; --rel-liuhai-bg: #f3f4f6;
+    --accent: #8b5e34;
+  }
+
+  [data-theme="dark"] {
+    --bg: #16161a;
+    --surface: #222228;
+    --surface-2: #2b2b33;
+    --border: #383844;
+    --text: #f1efe9;
+    --text-muted: #a6a29a;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --line-color: #525263;
+
+    --wood-bg: #133524; --wood-fg: #6ee7a8; --wood-bd: #256f48;
+    --fire-bg: #3b181b; --fire-fg: #fca5a5; --fire-bd: #7f2b31;
+    --earth-bg: #382a10; --earth-fg: #fcd34d; --earth-bd: #7c5c1f;
+    --metal-bg: #2a313c; --metal-fg: #cbd5e1; --metal-bd: #526075;
+    --water-bg: #172b4d; --water-fg: #93c5fd; --water-bd: #2a5298;
+
+    --rel-sheng: #4ade80; --rel-sheng-bg: #143624;
+    --rel-ke: #fb923c; --rel-ke-bg: #3d2111;
+    --rel-chong: #fb7185; --rel-chong-bg: #3e1722;
+    --rel-liuhe: #f472b6; --rel-liuhe-bg: #3d182d;
+    --rel-sanhe: #60a5fa; --rel-sanhe-bg: #172b4d;
+    --rel-liuhai: #d1d5db; --rel-liuhai-bg: #31343d;
+    --accent: #d4a373;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  /* ===== Top Header ===== */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 30;
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #b45309, #991b1b);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .brand small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .mode-tabs {
+    display: flex;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .mode-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { background: var(--surface-2); }
+
+  /* ===== Five-Element Tags ===== */
+  .el {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.92em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .el-wood { background: var(--wood-bg); color: var(--wood-fg); border-color: var(--wood-bd); }
+  .el-fire { background: var(--fire-bg); color: var(--fire-fg); border-color: var(--fire-bd); }
+  .el-earth { background: var(--earth-bg); color: var(--earth-fg); border-color: var(--earth-bd); }
+  .el-metal { background: var(--metal-bg); color: var(--metal-fg); border-color: var(--metal-bd); }
+  .el-water { background: var(--water-bg); color: var(--water-fg); border-color: var(--water-bd); }
+
+  /* ===== Relation Badges ===== */
+  .rbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .rb-sheng { background: var(--rel-sheng-bg); color: var(--rel-sheng); }
+  .rb-ke { background: var(--rel-ke-bg); color: var(--rel-ke); }
+  .rb-chong { background: var(--rel-chong-bg); color: var(--rel-chong); }
+  .rb-liuhe { background: var(--rel-liuhe-bg); color: var(--rel-liuhe); }
+  .rb-sanhe { background: var(--rel-sanhe-bg); color: var(--rel-sanhe); }
+  .rb-liuhai { background: var(--rel-liuhai-bg); color: var(--rel-liuhai); }
+
+  /* ===== View Container ===== */
+  main {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .view { display: none; flex: 1; overflow: hidden; flex-direction: column; }
+  .view.active { display: flex; }
+
+  /* ===== Mode 1: Mind Map Toolbar ===== */
+  .mm-toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .pill:hover { color: var(--text); }
+  .pill.active {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+  .pill[data-filter="sheng"].active { background: var(--rel-sheng); border-color: var(--rel-sheng); color: #fff; }
+  .pill[data-filter="ke"].active { background: var(--rel-ke); border-color: var(--rel-ke); color: #fff; }
+  .pill[data-filter="chong"].active { background: var(--rel-chong); border-color: var(--rel-chong); color: #fff; }
+  .pill[data-filter="liuhe"].active { background: var(--rel-liuhe); border-color: var(--rel-liuhe); color: #fff; }
+  .pill[data-filter="sanhe"].active { background: var(--rel-sanhe); border-color: var(--rel-sanhe); color: #fff; }
+  .pill[data-filter="liuhai"].active { background: var(--rel-liuhai); border-color: var(--rel-liuhai); color: #fff; }
+
+  .mm-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    width: 175px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  /* ===== Mind Map Viewport & Stage ===== */
+  .mm-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    user-select: none;
+  }
+  .mm-viewport:active { cursor: grabbing; }
+
+  .mm-stage {
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: 0 0;
+    padding: 60px 80px;
+  }
+  .mm-svg {
+    position: absolute;
+    top: 0; left: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* Mind Map Tree Structure */
+  .mm-branch {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .mm-children {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 42px;
+    position: relative;
+  }
+  .mm-branch.collapsed > .mm-children {
+    display: none;
+  }
+
+  .mm-node {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    max-width: 390px;
+    min-width: 120px;
+    transition: box-shadow 0.15s, border-color 0.15s, opacity 0.2s, transform 0.15s;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .mm-node:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+  }
+  .mm-node.root {
+    background: linear-gradient(135deg, #7c2d12, #b45309);
+    color: #fff;
+    border-color: transparent;
+    padding: 16px 22px;
+    border-radius: 16px;
+    max-width: 260px;
+  }
+  .mm-node.root .node-sub { color: rgba(255,255,255,0.88); }
+  .mm-node.lvl-1 {
+    border-width: 2px;
+    padding: 12px 16px;
+    min-width: 210px;
+  }
+  .mm-node.lvl-1[data-pillar="wuxing"] { border-left: 6px solid #15803d; }
+  .mm-node.lvl-1[data-pillar="tiangan"] { border-left: 6px solid #b45309; }
+  .mm-node.lvl-1[data-pillar="dizhi"] { border-left: 6px solid #1d4ed8; }
+
+  .mm-node.lvl-2 {
+    padding: 9px 14px;
+    min-width: 190px;
+  }
+  .mm-node.lvl-3 {
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: default;
+  }
+
+  .node-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .node-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mm-node.root .node-title { font-size: 18px; }
+  .mm-node.lvl-3 .node-title { font-size: 13.5px; font-weight: 700; }
+
+  .node-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .node-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .mm-node.root .node-toggle {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.35);
+    color: #fff;
+  }
+
+  .mm-node.highlight {
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35) !important;
+  }
+  .mm-branch.dimmed > .mm-node {
+    opacity: 0.28;
+  }
+
+  .mm-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-muted);
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* ===== Mode 2: Quick Lookup & Compass ===== */
+  .lookup-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px 36px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .selector-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .selector-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .selector-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+    min-width: 70px;
+  }
+  .char-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+  .char-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 10px;
+    min-width: 54px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .char-btn .big { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .char-btn .sm { font-size: 10.5px; opacity: 0.85; margin-top: 1px; }
+  .char-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .char-btn.active {
+    outline: 2.5px solid var(--text);
+    outline-offset: 1px;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .char-btn.el-wood { background: var(--wood-bg); color: var(--wood-fg); border-color: var(--wood-bd); }
+  .char-btn.el-fire { background: var(--fire-bg); color: var(--fire-fg); border-color: var(--fire-bd); }
+  .char-btn.el-earth { background: var(--earth-bg); color: var(--earth-fg); border-color: var(--earth-bd); }
+  .char-btn.el-metal { background: var(--metal-bg); color: var(--metal-fg); border-color: var(--metal-bd); }
+  .char-btn.el-water { background: var(--water-bg); color: var(--water-fg); border-color: var(--water-bd); }
+
+  .lookup-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .lookup-grid { grid-template-columns: 1fr; }
+  }
+
+  .compass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .compass-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .compass-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .compass-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+  .compass-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-dot { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  .detail-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .profile-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .profile-avatar {
+    width: 66px; height: 66px;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 32px; font-weight: 900;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+  }
+  .profile-info h2 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .profile-info p { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
+
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 12px;
+  }
+  .rel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--border);
+  }
+  .rel-card.c-sheng { border-top-color: var(--rel-sheng); }
+  .rel-card.c-ke { border-top-color: var(--rel-ke); }
+  .rel-card.c-chong { border-top-color: var(--rel-chong); }
+  .rel-card.c-liuhe { border-top-color: var(--rel-liuhe); }
+  .rel-card.c-sanhe { border-top-color: var(--rel-sanhe); }
+  .rel-card.c-liuhai { border-top-color: var(--rel-liuhai); }
+
+  .rel-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .rel-card-label { font-size: 13px; font-weight: 800; }
+  .rel-card-main {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .rel-card-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ===== Print Styles ===== */
+  .print-only { display: none; }
+  @media print {
+    body { height: auto; overflow: visible; background: #fff; color: #000; }
+    header, .mm-toolbar, .mm-hint, .view { display: none !important; }
+    .print-only {
+      display: block;
+      padding: 12px 20px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .print-only h1 { font-size: 18px; margin-bottom: 8px; border-bottom: 2px solid #333; padding-bottom: 4px; }
+    .print-only h2 { font-size: 14px; margin: 12px 0 4px; color: #7c2d12; }
+    .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .print-box { border: 1px solid #ccc; border-radius: 6px; padding: 8px 10px; break-inside: avoid; }
+    .print-box ul { padding-left: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">易</div>
+    <div>
+      <h1>天干地支「生・剋・沖・合・害」互動心智圖</h1>
+      <small>五行統一色碼・白話記憶口訣・點擊干支即時速查</small>
+    </div>
+  </div>
+
+  <div class="mode-tabs" role="tablist">
+    <button class="mode-tab active" data-view="mindmap">🧠 互動心智圖</button>
+    <button class="mode-tab" data-view="lookup">🧭 點選速查羅盤</button>
+  </div>
+
+  <div class="header-actions">
+    <button class="btn" id="btnPrint" title="列印精簡對照表或另存 PDF">🖨️ 列印 / PDF</button>
+    <button class="btn" id="btnTheme" title="切換淺色或深色模式">🌙 深色</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== MODE 1: INTERACTIVE MIND MAP ===== -->
+  <section id="view-mindmap" class="view active">
+    <div class="mm-toolbar">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="all">全部關係</button>
+        <button class="pill" data-filter="sheng">✨ 相生</button>
+        <button class="pill" data-filter="ke">⚔️ 相剋</button>
+        <button class="pill" data-filter="chong">⚡ 相沖</button>
+        <button class="pill" data-filter="liuhe">🤝 六合</button>
+        <button class="pill" data-filter="sanhe">🔺 三合</button>
+        <button class="pill" data-filter="liuhai">⚠️ 六害</button>
+      </div>
+      <div class="mm-controls">
+        <input type="search" id="mmSearch" class="search-input" placeholder="搜尋：卯、水局、沖..." />
+        <button class="btn" id="btnExpandAll">全部展開</button>
+        <button class="btn" id="btnCollapseDefault">精簡大綱</button>
+        <button class="btn" id="btnZoomOut">－</button>
+        <button class="btn" id="btnZoomIn">＋</button>
+        <button class="btn" id="btnResetView">置中</button>
+      </div>
+    </div>
+
+    <div class="mm-viewport" id="mmViewport">
+      <div class="mm-stage" id="mmStage">
+        <svg class="mm-svg" id="mmSvg"></svg>
+        <div id="mmTreeRoot"></div>
+      </div>
+      <div class="mm-hint">💡 操作提示：滑鼠拖曳可移動畫布、滾輪可縮放、點擊任一主節點可展開或收合</div>
+    </div>
+  </section>
+
+  <!-- ===== MODE 2: QUICK LOOKUP COMPASS ===== -->
+  <section id="view-lookup" class="view">
+    <div class="lookup-wrap">
+      <div class="selector-panel">
+        <div class="selector-row">
+          <div class="selector-label">十天干</div>
+          <div class="char-grid" id="stemButtons"></div>
+        </div>
+        <div class="selector-row">
+          <div class="selector-label">十二地支</div>
+          <div class="char-grid" id="branchButtons"></div>
+        </div>
+      </div>
+
+      <div class="lookup-grid">
+        <div class="compass-card">
+          <div class="compass-title" id="compassTitle">十二地支幾何記憶羅盤</div>
+          <div class="compass-sub" id="compassSub">點擊圓盤上任意地支，一眼看懂幾何位置</div>
+          <svg id="compassSvg" class="compass-svg" viewBox="0 0 360 360"></svg>
+          <div class="compass-legend" id="compassLegend"></div>
+        </div>
+
+        <div class="detail-panel" id="detailPanel"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PRINT-FRIENDLY CHEAT SHEET ===== -->
+<section class="print-only" id="printSheet"></section>
+
+<script>
+/* =========================================================
+   1. 命理核心資料表（100% 核對無誤）
+   ========================================================= */
+const EL_INFO = {
+  wood:  { name: '木', cls: 'el-wood',  dot: '🟢', color: '#15803d', sheng: 'fire',  ke: 'earth', shengBy: 'water', keBy: 'metal' },
+  fire:  { name: '火', cls: 'el-fire',  dot: '🔴', color: '#b42318', sheng: 'earth', ke: 'metal', shengBy: 'wood',  keBy: 'water' },
+  earth: { name: '土', cls: 'el-earth', dot: '🟡', color: '#a16207', sheng: 'metal', ke: 'water', shengBy: 'fire',  keBy: 'wood'  },
+  metal: { name: '金', cls: 'el-metal', dot: '⚪', color: '#475569', sheng: 'water', ke: 'wood',  shengBy: 'earth', keBy: 'fire'  },
+  water: { name: '水', cls: 'el-water', dot: '🔵', color: '#1d4ed8', sheng: 'wood',  ke: 'fire',  shengBy: 'metal', keBy: 'earth' }
+};
+
+const STEMS = [
+  { id: '甲', el: 'wood',  yy: '陽', dir: '東方', metaphor: '參天大樹（挺拔正直、領導力強）', chong: '庚', chongNote: '陽木 vs 陽金：斧頭砍大樹，正面硬碰硬' },
+  { id: '乙', el: 'wood',  yy: '陰', dir: '東方', metaphor: '柔軟花草（靈活柔韌、善於協調）', chong: '辛', chongNote: '陰木 vs 陰金：剪刀修花草，細膩卻帶痛感' },
+  { id: '丙', el: 'fire',  yy: '陽', dir: '南方', metaphor: '熾熱太陽（熱情大方、光芒四射）', chong: '壬', chongNote: '陽火 vs 陽水：江海衝太陽，水火正面交鋒' },
+  { id: '丁', el: 'fire',  yy: '陰', dir: '南方', metaphor: '溫暖燭火（細心溫柔、照亮人心）', chong: '癸', chongNote: '陰火 vs 陰水：雨露熄燭火，情緒容易波動' },
+  { id: '戊', el: 'earth', yy: '陽', dir: '中央', metaphor: '穩重高山（厚重可靠、講究信用）', chong: null, chongNote: '戊土居中央，沒有東西或南北對立面，不參與正沖' },
+  { id: '己', el: 'earth', yy: '陰', dir: '中央', metaphor: '肥沃田園（包容滋養、細膩務實）', chong: null, chongNote: '己土居中央，沒有東西或南北對立面，不參與正沖' },
+  { id: '庚', el: 'metal', yy: '陽', dir: '西方', metaphor: '剛毅刀斧（果斷講義氣、改革力強）', chong: '甲', chongNote: '陽金 vs 陽木：斧頭砍大樹，正面硬碰硬' },
+  { id: '辛', el: 'metal', yy: '陰', dir: '西方', metaphor: '精緻珠寶（優雅愛面子、重視細節）', chong: '乙', chongNote: '陰金 vs 陰木：剪刀修花草，細膩卻帶痛感' },
+  { id: '壬', el: 'water', yy: '陽', dir: '北方', metaphor: '奔騰江海（聰明大度、見識廣博）', chong: '丙', chongNote: '陽水 vs 陽火：江海衝太陽，水火正面交鋒' },
+  { id: '癸', el: 'water', yy: '陰', dir: '北方', metaphor: '細密雨露（溫潤敏感、直覺力佳）', chong: '丁', chongNote: '陰水 vs 陰火：雨露熄燭火，情緒容易波動' }
+];
+
+// 十二地支：採用「午在 11:30、未在 12:30」順時針羅盤排列
+// 幾何奇蹟：六合＝純橫線、六害＝純直線、六沖＝過圓心對角線、三合＝正三角形！
+const BRANCHES = [
+  { id: '子', el: 'water', yy: '陽', zodiac: '鼠', season: '仲冬（正北）', trait: '純淨冬水，聰明機靈',
+    chong: '午', chongType: '四正沖（桃花沖）', chongNote: '鼠馬相沖：正北水沖正南火，水火交戰、情緒起伏大',
+    liuhe: '丑', liuheRes: '土', liuheNote: '子丑合化土（剋合／逆境之合）：務實互補、共度難關',
+    sanhe: ['申','子','辰'], sanheEl: 'water', sanheName: '申子辰 合水局',
+    liuhai: '未', liuhaiWhy: '未把子的六合夥伴「丑」沖走了（丑未沖），所以子未相害' },
+  { id: '丑', el: 'earth', yy: '陰', zodiac: '牛', season: '季冬（東北・濕土）', trait: '寒冬濕土，沉穩內斂、能生金晦火',
+    chong: '未', chongType: '四庫沖（墓庫沖）', chongNote: '牛羊相沖：濕土沖燥土，內在拉扯、觀念分歧',
+    liuhe: '子', liuheRes: '土', liuheNote: '子丑合化土（剋合／逆境之合）：務實互補、共度難關',
+    sanhe: ['巳','酉','丑'], sanheEl: 'metal', sanheName: '巳酉丑 合金局',
+    liuhai: '午', liuhaiWhy: '午把丑的六合夥伴「子」沖走了（子午沖），所以丑午相害' },
+  { id: '寅', el: 'wood',  yy: '陽', zodiac: '虎', season: '孟春（東北）', trait: '初春大木，充滿衝勁與開創力',
+    chong: '申', chongType: '四生沖（驛馬沖）', chongNote: '虎猴相沖：金木對撞，主驛馬奔波、環境變動大',
+    liuhe: '亥', liuheRes: '木', liuheNote: '寅亥合化木（生合）：水生木如魚得水、相得益彰',
+    sanhe: ['寅','午','戌'], sanheEl: 'fire', sanheName: '寅午戌 合火局',
+    liuhai: '巳', liuhaiWhy: '巳把寅的六合夥伴「亥」沖走了（巳亥沖），所以寅巳相害' },
+  { id: '卯', el: 'wood',  yy: '陰', zodiac: '兔', season: '仲春（正東）', trait: '仲春花木，溫和敏捷、重人際',
+    chong: '酉', chongType: '四正沖（桃花沖）', chongNote: '兔雞相沖：正東木沖正西金，金木交戰、人際感情易變',
+    liuhe: '戌', liuheRes: '火', liuheNote: '卯戌合化火（剋合）：木土相吸、彼此包容互補',
+    sanhe: ['亥','卯','未'], sanheEl: 'wood', sanheName: '亥卯未 合木局',
+    liuhai: '辰', liuhaiWhy: '辰把卯的六合夥伴「戌」沖走了（辰戌沖），所以卯辰相害' },
+  { id: '辰', el: 'earth', yy: '陽', zodiac: '龍', season: '季春（東南・濕土）', trait: '春末濕土（水庫），包容善變、能養木生金',
+    chong: '戌', chongType: '四庫沖（墓庫沖）', chongNote: '龍狗相沖：水庫沖火庫，大開大合、變動劇烈',
+    liuhe: '酉', liuheRes: '金', liuheNote: '辰酉合化金（生合）：土生金默契十足、相輔相成',
+    sanhe: ['申','子','辰'], sanheEl: 'water', sanheName: '申子辰 合水局',
+    liuhai: '卯', liuhaiWhy: '卯把辰的六合夥伴「酉」沖走了（卯酉沖），所以卯辰相害' },
+  { id: '巳', el: 'fire',  yy: '陰', zodiac: '蛇', season: '孟夏（東南）', trait: '初夏之火，聰慧靈活、具爆發力',
+    chong: '亥', chongType: '四生沖（驛馬沖）', chongNote: '蛇豬相沖：水火激盪，思慮多變、奔波勞心',
+    liuhe: '申', liuheRes: '水', liuheNote: '巳申合化水（刑合）：既互相吸引，又帶點磨擦考驗',
+    sanhe: ['巳','酉','丑'], sanheEl: 'metal', sanheName: '巳酉丑 合金局',
+    liuhai: '寅', liuhaiWhy: '寅把巳的六合夥伴「申」沖走了（寅申沖），所以寅巳相害' },
+  { id: '午', el: 'fire',  yy: '陽', zodiac: '馬', season: '仲夏（正南）', trait: '盛夏烈火，熱情積極、行動派',
+    chong: '子', chongType: '四正沖（桃花沖）', chongNote: '馬鼠相沖：正南火沖正北水，水火交戰、情緒起伏大',
+    liuhe: '未', liuheRes: '土／火', liuheNote: '午未合化土／火（生合）：日月之合，暖意融融、志同道合',
+    sanhe: ['寅','午','戌'], sanheEl: 'fire', sanheName: '寅午戌 合火局',
+    liuhai: '丑', liuhaiWhy: '丑把午的六合夥伴「未」沖走了（丑未沖），所以丑午相害' },
+  { id: '未', el: 'earth', yy: '陰', zodiac: '羊', season: '季夏（西南・燥土）', trait: '盛夏燥土（木庫），溫厚重情、能承火脆金',
+    chong: '丑', chongType: '四庫沖（墓庫沖）', chongNote: '羊牛相沖：燥土沖濕土，內在拉扯、觀念分歧',
+    liuhe: '午', liuheRes: '土／火', liuheNote: '午未合化土／火（生合）：日月之合，暖意融融、志同道合',
+    sanhe: ['亥','卯','未'], sanheEl: 'wood', sanheName: '亥卯未 合木局',
+    liuhai: '子', liuhaiWhy: '子把未的六合夥伴「午」沖走了（子午沖），所以子未相害' },
+  { id: '申', el: 'metal', yy: '陽', zodiac: '猴', season: '孟秋（西南）', trait: '初秋剛金，機智反應快、好動',
+    chong: '寅', chongType: '四生沖（驛馬沖）', chongNote: '猴虎相沖：金木對撞，主驛馬奔波、環境變動大',
+    liuhe: '巳', liuheRes: '水', liuheNote: '巳申合化水（刑合）：既互相吸引，又帶點磨擦考驗',
+    sanhe: ['申','子','辰'], sanheEl: 'water', sanheName: '申子辰 合水局',
+    liuhai: '亥', liuhaiWhy: '亥把申的六合夥伴「巳」沖走了（巳亥沖），所以申亥相害' },
+  { id: '酉', el: 'metal', yy: '陰', zodiac: '雞', season: '仲秋（正西）', trait: '純粹秋金，精緻敏銳、重視原則',
+    chong: '卯', chongType: '四正沖（桃花沖）', chongNote: '雞兔相沖：正西金沖正東木，金木交戰、人際感情易變',
+    liuhe: '辰', liuheRes: '金', liuheNote: '辰酉合化金（生合）：土生金默契十足、相輔相成',
+    sanhe: ['巳','酉','丑'], sanheEl: 'metal', sanheName: '巳酉丑 合金局',
+    liuhai: '戌', liuhaiWhy: '戌把酉的六合夥伴「辰」沖走了（辰戌沖），所以酉戌相害' },
+  { id: '戌', el: 'earth', yy: '陽', zodiac: '狗', season: '季秋（西北・燥土）', trait: '深秋燥土（火庫），忠誠守信、陽剛果決',
+    chong: '辰', chongType: '四庫沖（墓庫沖）', chongNote: '狗龍相沖：火庫沖水庫，大開大合、變動劇烈',
+    liuhe: '卯', liuheRes: '火', liuheNote: '卯戌合化火（剋合）：木土相吸、彼此包容互補',
+    sanhe: ['寅','午','戌'], sanheEl: 'fire', sanheName: '寅午戌 合火局',
+    liuhai: '酉', liuhaiWhy: '酉把戌的六合夥伴「卯」沖走了（卯酉沖），所以酉戌相害' },
+  { id: '亥', el: 'water', yy: '陰', zodiac: '豬', season: '孟冬（西北）', trait: '初冬活水，寬厚隨和、富想像力',
+    chong: '巳', chongType: '四生沖（驛馬沖）', chongNote: '豬蛇相沖：水火激盪，思慮多變、奔波勞心',
+    liuhe: '寅', liuheRes: '木', liuheNote: '寅亥合化木（生合）：水生木如魚得水、相得益彰',
+    sanhe: ['亥','卯','未'], sanheEl: 'wood', sanheName: '亥卯未 合木局',
+    liuhai: '申', liuhaiWhy: '申把亥的六合夥伴「寅」沖走了（寅申沖），所以申亥相害' }
+];
+
+function tag(text, el) {
+  return `<span class="el el-${el}">${text}</span>`;
+}
+
+/* =========================================================
+   2. 心智圖資料結構
+   ========================================================= */
+const MINDMAP_DATA = {
+  id: 'root',
+  title: '天干地支全關係心智圖',
+  sub: '生・剋・沖・六合・三合・六害 一圖秒懂',
+  level: 0,
+  children: [
+    {
+      id: 'p-wuxing',
+      pillar: 'wuxing',
+      title: '一、萬用底層邏輯：五行生剋',
+      sub: '先記住這 5 個字，後面 22 個干支全推得出來！',
+      level: 1,
+      children: [
+        {
+          id: 'wx-sheng',
+          rel: 'sheng',
+          title: '<span class="rbadge rb-sheng">✨ 相生</span> 順時針接力相助',
+          sub: '木 → 火 → 土 → 金 → 水 → 木',
+          level: 2,
+          children: [
+            { id: 'wxs1', rel: 'sheng', level: 3, title: `${tag('木','wood')} 生 ${tag('火','fire')}`, sub: '白話聯想：鑽木取火，木柴能讓火燒得更旺' },
+            { id: 'wxs2', rel: 'sheng', level: 3, title: `${tag('火','fire')} 生 ${tag('土','earth')}`, sub: '白話聯想：火燒完變成灰燼，回歸大地化作土' },
+            { id: 'wxs3', rel: 'sheng', level: 3, title: `${tag('土','earth')} 生 ${tag('金','metal')}`, sub: '白話聯想：大地礦脈深處孕育出金屬寶藏' },
+            { id: 'wxs4', rel: 'sheng', level: 3, title: `${tag('金','metal')} 生 ${tag('水','water')}`, sub: '白話聯想：金屬遇冷凝結露水，高溫熔化如水' },
+            { id: 'wxs5', rel: 'sheng', level: 3, title: `${tag('水','water')} 生 ${tag('木','wood')}`, sub: '白話聯想：雨水澆灌滋養樹木茁壯成長' }
+          ]
+        },
+        {
+          id: 'wx-ke',
+          rel: 'ke',
+          title: '<span class="rbadge rb-ke">⚔️ 相剋</span> 隔一位互相制約',
+          sub: '木 → 土 → 水 → 火 → 金 → 木',
+          level: 2,
+          children: [
+            { id: 'wxk1', rel: 'ke', level: 3, title: `${tag('木','wood')} 剋 ${tag('土','earth')}`, sub: '白話聯想：大樹根系緊抓並穿透土壤' },
+            { id: 'wxk2', rel: 'ke', level: 3, title: `${tag('土','earth')} 剋 ${tag('水','water')}`, sub: '白話聯想：土堤築壩能阻擋洪水氾濫' },
+            { id: 'wxk3', rel: 'ke', level: 3, title: `${tag('水','water')} 剋 ${tag('火','fire')}`, sub: '白話聯想：澆水能撲滅燃燒的烈火' },
+            { id: 'wxk4', rel: 'ke', level: 3, title: `${tag('火','fire')} 剋 ${tag('金','metal')}`, sub: '白話聯想：烈火高溫能熔化堅硬的金屬' },
+            { id: 'wxk5', rel: 'ke', level: 3, title: `${tag('金','metal')} 剋 ${tag('木','wood')}`, sub: '白話聯想：斧頭刀鋸能砍伐高大的樹木' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p-tiangan',
+      pillar: 'tiangan',
+      title: '二、十天干（天上的能量）',
+      sub: '結構最單純：兩兩一組配五行（一陽一陰）',
+      level: 1,
+      children: [
+        {
+          id: 'tg-attr',
+          title: '📌 十天干五行與意象速覽',
+          sub: '前陽後陰：甲丙戊庚壬(陽)、乙丁己辛癸(陰)',
+          level: 2,
+          collapsedDefault: true,
+          children: [
+            { id: 'tga1', level: 3, title: `${tag('甲 陽木','wood')} 大樹 ／ ${tag('乙 陰木','wood')} 花草`, sub: '東方・春生之氣' },
+            { id: 'tga2', level: 3, title: `${tag('丙 陽火','fire')} 太陽 ／ ${tag('丁 陰火','fire')} 燭火`, sub: '南方・夏長之氣' },
+            { id: 'tga3', level: 3, title: `${tag('戊 陽土','earth')} 高山 ／ ${tag('己 陰土','earth')} 田園`, sub: '中央・承載之氣' },
+            { id: 'tga4', level: 3, title: `${tag('庚 陽金','metal')} 刀斧 ／ ${tag('辛 陰金','metal')} 珠寶`, sub: '西方・秋收之氣' },
+            { id: 'tga5', level: 3, title: `${tag('壬 陽水','water')} 江海 ／ ${tag('癸 陰水','water')} 雨露`, sub: '北方・冬藏之氣' }
+          ]
+        },
+        {
+          id: 'tg-sheng',
+          rel: 'sheng',
+          title: '<span class="rbadge rb-sheng">✨ 天干相生</span> 5 組循環',
+          sub: '直接套用五行相生，完全不用死背',
+          level: 2,
+          children: [
+            { id: 'tgs1', rel: 'sheng', level: 3, title: `${tag('甲乙','wood')} 生 ${tag('丙丁','fire')}`, sub: '木生火' },
+            { id: 'tgs2', rel: 'sheng', level: 3, title: `${tag('丙丁','fire')} 生 ${tag('戊己','earth')}`, sub: '火生土' },
+            { id: 'tgs3', rel: 'sheng', level: 3, title: `${tag('戊己','earth')} 生 ${tag('庚辛','metal')}`, sub: '土生金' },
+            { id: 'tgs4', rel: 'sheng', level: 3, title: `${tag('庚辛','metal')} 生 ${tag('壬癸','water')}`, sub: '金生水' },
+            { id: 'tgs5', rel: 'sheng', level: 3, title: `${tag('壬癸','water')} 生 ${tag('甲乙','wood')}`, sub: '水生木' }
+          ]
+        },
+        {
+          id: 'tg-ke',
+          rel: 'ke',
+          title: '<span class="rbadge rb-ke">⚔️ 天干相剋</span> 5 組循環',
+          sub: '同性相剋力強（偏剋）、異性相剋較緩（正剋）',
+          level: 2,
+          children: [
+            { id: 'tgk1', rel: 'ke', level: 3, title: `${tag('甲乙','wood')} 剋 ${tag('戊己','earth')}`, sub: '木剋土' },
+            { id: 'tgk2', rel: 'ke', level: 3, title: `${tag('戊己','earth')} 剋 ${tag('壬癸','water')}`, sub: '土剋水' },
+            { id: 'tgk3', rel: 'ke', level: 3, title: `${tag('壬癸','water')} 剋 ${tag('丙丁','fire')}`, sub: '水剋火' },
+            { id: 'tgk4', rel: 'ke', level: 3, title: `${tag('丙丁','fire')} 剋 ${tag('庚辛','metal')}`, sub: '火剋金' },
+            { id: 'tgk5', rel: 'ke', level: 3, title: `${tag('庚辛','metal')} 剋 ${tag('甲乙','wood')}`, sub: '金剋木' }
+          ]
+        },
+        {
+          id: 'tg-chong',
+          rel: 'chong',
+          title: '<span class="rbadge rb-chong">⚡ 天干四沖</span> 方位正對＋同性相剋',
+          sub: '共 4 組；戊己居中土，沒有對立面故不沖',
+          level: 2,
+          children: [
+            { id: 'tgc1', rel: 'chong', level: 3, title: `${tag('甲','wood')} ⚡ ${tag('庚','metal')}`, sub: '陽木 vs 陽金（東 vs 西，斧頭砍大樹）' },
+            { id: 'tgc2', rel: 'chong', level: 3, title: `${tag('乙','wood')} ⚡ ${tag('辛','metal')}`, sub: '陰木 vs 陰金（東 vs 西，剪刀修花草）' },
+            { id: 'tgc3', rel: 'chong', level: 3, title: `${tag('丙','fire')} ⚡ ${tag('壬','water')}`, sub: '陽火 vs 陽水（南 vs 北，江海滅太陽）' },
+            { id: 'tgc4', rel: 'chong', level: 3, title: `${tag('丁','fire')} ⚡ ${tag('癸','water')}`, sub: '陰火 vs 陰水（南 vs 北，雨露熄燭火）' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p-dizhi',
+      pillar: 'dizhi',
+      title: '三、十二地支（地上的時空）',
+      sub: '含生肖、方位與「生・剋・沖・六合・三合・六害」',
+      level: 1,
+      children: [
+        {
+          id: 'dz-attr',
+          title: '📌 十二地支屬性與生肖速覽',
+          sub: '木火金水各 2 位，土佔 4 位（分辰丑濕土、未戌燥土）',
+          level: 2,
+          collapsedDefault: true,
+          children: [
+            { id: 'dza1', level: 3, title: `${tag('寅 虎','wood')} ${tag('卯 兔','wood')}`, sub: '東方春木' },
+            { id: 'dza2', level: 3, title: `${tag('巳 蛇','fire')} ${tag('午 馬','fire')}`, sub: '南方夏火' },
+            { id: 'dza3', level: 3, title: `${tag('辰 龍','earth')} ${tag('丑 牛','earth')}（濕土）｜${tag('戌 狗','earth')} ${tag('未 羊','earth')}（燥土）`, sub: '四季交替之土' },
+            { id: 'dza4', level: 3, title: `${tag('申 猴','metal')} ${tag('酉 雞','metal')}`, sub: '西方秋金' },
+            { id: 'dza5', level: 3, title: `${tag('亥 豬','water')} ${tag('子 鼠','water')}`, sub: '北方冬水' }
+          ]
+        },
+        {
+          id: 'dz-sheng',
+          rel: 'sheng',
+          title: '<span class="rbadge rb-sheng">✨ 地支相生</span> 5 組循環（本氣五行）',
+          sub: '實務提示：辰丑濕土偏潤能生金、未戌燥土偏乾能承火',
+          level: 2,
+          children: [
+            { id: 'dzs1', rel: 'sheng', level: 3, title: `${tag('寅卯','wood')} 生 ${tag('巳午','fire')}`, sub: '木生火' },
+            { id: 'dzs2', rel: 'sheng', level: 3, title: `${tag('巳午','fire')} 生 ${tag('辰戌丑未','earth')}`, sub: '火生土' },
+            { id: 'dzs3', rel: 'sheng', level: 3, title: `${tag('辰戌丑未','earth')} 生 ${tag('申酉','metal')}`, sub: '土生金' },
+            { id: 'dzs4', rel: 'sheng', level: 3, title: `${tag('申酉','metal')} 生 ${tag('亥子','water')}`, sub: '金生水' },
+            { id: 'dzs5', rel: 'sheng', level: 3, title: `${tag('亥子','water')} 生 ${tag('寅卯','wood')}`, sub: '水生木' }
+          ]
+        },
+        {
+          id: 'dz-ke',
+          rel: 'ke',
+          title: '<span class="rbadge rb-ke">⚔️ 地支相剋</span> 5 組循環（本氣五行）',
+          sub: '同五行相剋邏輯，直接對照本氣即可',
+          level: 2,
+          children: [
+            { id: 'dzk1', rel: 'ke', level: 3, title: `${tag('寅卯','wood')} 剋 ${tag('辰戌丑未','earth')}`, sub: '木剋土' },
+            { id: 'dzk2', rel: 'ke', level: 3, title: `${tag('辰戌丑未','earth')} 剋 ${tag('亥子','water')}`, sub: '土剋水' },
+            { id: 'dzk3', rel: 'ke', level: 3, title: `${tag('亥子','water')} 剋 ${tag('巳午','fire')}`, sub: '水剋火' },
+            { id: 'dzk4', rel: 'ke', level: 3, title: `${tag('巳午','fire')} 剋 ${tag('申酉','metal')}`, sub: '火剋金' },
+            { id: 'dzk5', rel: 'ke', level: 3, title: `${tag('申酉','metal')} 剋 ${tag('寅卯','wood')}`, sub: '金剋木' }
+          ]
+        },
+        {
+          id: 'dz-chong',
+          rel: 'chong',
+          title: '<span class="rbadge rb-chong">⚡ 地支六沖</span> 圓盤正對面（相差 6 位）',
+          sub: '分四正(桃花)、四生(驛馬)、四庫(墓庫)三大類',
+          level: 2,
+          children: [
+            { id: 'dzc1', rel: 'chong', level: 3, title: `${tag('子 鼠','water')} ⚡ ${tag('午 馬','fire')}`, sub: '四正沖（桃花沖）：正北水沖正南火，水火交戰' },
+            { id: 'dzc2', rel: 'chong', level: 3, title: `${tag('卯 兔','wood')} ⚡ ${tag('酉 雞','metal')}`, sub: '四正沖（桃花沖）：正東木沖正西金，金木交戰' },
+            { id: 'dzc3', rel: 'chong', level: 3, title: `${tag('寅 虎','wood')} ⚡ ${tag('申 猴','metal')}`, sub: '四生沖（驛馬沖）：金木互戰，變動奔波' },
+            { id: 'dzc4', rel: 'chong', level: 3, title: `${tag('巳 蛇','fire')} ⚡ ${tag('亥 豬','water')}`, sub: '四生沖（驛馬沖）：水火激盪，思慮多變' },
+            { id: 'dzc5', rel: 'chong', level: 3, title: `${tag('辰 龍','earth')} ⚡ ${tag('戌 狗','earth')}`, sub: '四庫沖（墓庫沖）：衝開土庫，大開大合' },
+            { id: 'dzc6', rel: 'chong', level: 3, title: `${tag('丑 牛','earth')} ⚡ ${tag('未 羊','earth')}`, sub: '四庫沖（墓庫沖）：濕燥土相激，觀念拉扯' }
+          ]
+        },
+        {
+          id: 'dz-liuhe',
+          rel: 'liuhe',
+          title: '<span class="rbadge rb-liuhe">🤝 地支六合</span> 圓盤橫向牽手（兩兩合化）',
+          sub: '記法：在羅盤上就是「左右水平配對」！',
+          level: 2,
+          children: [
+            { id: 'dzh1', rel: 'liuhe', level: 3, title: `${tag('子 鼠','water')} 🤝 ${tag('丑 牛','earth')} → 合化 ${tag('土','earth')}`, sub: '剋合（逆境之合）：務實互補' },
+            { id: 'dzh2', rel: 'liuhe', level: 3, title: `${tag('寅 虎','wood')} 🤝 ${tag('亥 豬','water')} → 合化 ${tag('木','wood')}`, sub: '生合：水生木，如魚得水' },
+            { id: 'dzh3', rel: 'liuhe', level: 3, title: `${tag('卯 兔','wood')} 🤝 ${tag('戌 狗','earth')} → 合化 ${tag('火','fire')}`, sub: '剋合：陰陽相吸、包容互補' },
+            { id: 'dzh4', rel: 'liuhe', level: 3, title: `${tag('辰 龍','earth')} 🤝 ${tag('酉 雞','metal')} → 合化 ${tag('金','metal')}`, sub: '生合：土生金，默契相輔' },
+            { id: 'dzh5', rel: 'liuhe', level: 3, title: `${tag('巳 蛇','fire')} 🤝 ${tag('申 猴','metal')} → 合化 ${tag('水','water')}`, sub: '刑合：相吸卻帶磨擦考驗' },
+            { id: 'dzh6', rel: 'liuhe', level: 3, title: `${tag('午 馬','fire')} 🤝 ${tag('未 羊','earth')} → 合化 ${tag('土／火','earth')}`, sub: '生合（日月之合）：暖意融融' }
+          ]
+        },
+        {
+          id: 'dz-sanhe',
+          rel: 'sanhe',
+          title: '<span class="rbadge rb-sanhe">🔺 地支三合</span> 圓盤正三角形（三人成局）',
+          sub: '秒懂口訣：看中間那個字（子卯午酉），就知道合出什麼五行！',
+          level: 2,
+          children: [
+            { id: 'dzsh1', rel: 'sanhe', level: 3, title: `${tag('申 猴','metal')} ＋ ${tag('子 鼠','water')} ＋ ${tag('辰 龍','earth')} → 合 ${tag('水局','water')}`, sub: '以正北「子水」為核心老大' },
+            { id: 'dzsh2', rel: 'sanhe', level: 3, title: `${tag('亥 豬','water')} ＋ ${tag('卯 兔','wood')} ＋ ${tag('未 羊','earth')} → 合 ${tag('木局','wood')}`, sub: '以正東「卯木」為核心老大' },
+            { id: 'dzsh3', rel: 'sanhe', level: 3, title: `${tag('寅 虎','wood')} ＋ ${tag('午 馬','fire')} ＋ ${tag('戌 狗','earth')} → 合 ${tag('火局','fire')}`, sub: '以正南「午火」為核心老大' },
+            { id: 'dzsh4', rel: 'sanhe', level: 3, title: `${tag('巳 蛇','fire')} ＋ ${tag('酉 雞','metal')} ＋ ${tag('丑 牛','earth')} → 合 ${tag('金局','metal')}`, sub: '以正西「酉金」為核心老大' }
+          ]
+        },
+        {
+          id: 'dz-liuhai',
+          rel: 'liuhai',
+          title: '<span class="rbadge rb-liuhai">⚠️ 地支六害</span> 背後拆台（破壞六合）',
+          sub: '一句話秒懂：「誰沖掉我的六合夥伴，我就害誰」（羅盤直向配對）',
+          level: 2,
+          children: [
+            { id: 'dzx1', rel: 'liuhai', level: 3, title: `${tag('子 鼠','water')} ⚠️ ${tag('未 羊','earth')}`, sub: '原理：未沖丑，拆散了「子丑合」' },
+            { id: 'dzx2', rel: 'liuhai', level: 3, title: `${tag('丑 牛','earth')} ⚠️ ${tag('午 馬','fire')}`, sub: '原理：午沖子，拆散了「子丑合」' },
+            { id: 'dzx3', rel: 'liuhai', level: 3, title: `${tag('寅 虎','wood')} ⚠️ ${tag('巳 蛇','fire')}`, sub: '原理：巳沖亥，拆散了「寅亥合」' },
+            { id: 'dzx4', rel: 'liuhai', level: 3, title: `${tag('卯 兔','wood')} ⚠️ ${tag('辰 龍','earth')}`, sub: '原理：辰沖戌，拆散了「卯戌合」' },
+            { id: 'dzx5', rel: 'liuhai', level: 3, title: `${tag('申 猴','metal')} ⚠️ ${tag('亥 豬','water')}`, sub: '原理：亥沖巳，拆散了「巳申合」' },
+            { id: 'dzx6', rel: 'liuhai', level: 3, title: `${tag('酉 雞','metal')} ⚠️ ${tag('戌 狗','earth')}`, sub: '原理：戌沖辰，拆散了「辰酉合」' }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* =========================================================
+   3. 心智圖渲染、連線、拖曳縮放與篩選引擎
+   ========================================================= */
+const mmTreeRoot = document.getElementById('mmTreeRoot');
+const mmStage = document.getElementById('mmStage');
+const mmViewport = document.getElementById('mmViewport');
+const mmSvg = document.getElementById('mmSvg');
+
+let mmState = { x: 24, y: 24, scale: 0.92, filter: 'all', search: '' };
+const collapsedSet = new Set();
+
+function initDefaultCollapse(node) {
+  if (node.collapsedDefault) collapsedSet.add(node.id);
+  if (node.children) node.children.forEach(initDefaultCollapse);
+}
+initDefaultCollapse(MINDMAP_DATA);
+
+function buildBranchEl(node) {
+  const branch = document.createElement('div');
+  branch.className = 'mm-branch';
+  branch.dataset.id = node.id;
+  if (node.rel) branch.dataset.rel = node.rel;
+  if (collapsedSet.has(node.id)) branch.classList.add('collapsed');
+
+  const card = document.createElement('div');
+  card.className = `mm-node ${node.level === 0 ? 'root' : 'lvl-' + node.level}`;
+  if (node.pillar) card.dataset.pillar = node.pillar;
+  card.dataset.id = node.id;
+
+  const hasKids = node.children && node.children.length > 0;
+  const toggleSymbol = collapsedSet.has(node.id) ? '+' : '−';
+
+  card.innerHTML = `
+    <div class="node-head">
+      <div class="node-title">${node.title}</div>
+      ${hasKids ? `<span class="node-toggle" aria-label="展開或收合">${toggleSymbol}</span>` : ''}
+    </div>
+    ${node.sub ? `<div class="node-sub">${node.sub}</div>` : ''}
+  `;
+
+  if (hasKids) {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (collapsedSet.has(node.id)) collapsedSet.delete(node.id);
+      else collapsedSet.add(node.id);
+      renderMindMap(false);
+    });
+  }
+
+  branch.appendChild(card);
+
+  if (hasKids) {
+    const kidsWrap = document.createElement('div');
+    kidsWrap.className = 'mm-children';
+    node.children.forEach(ch => kidsWrap.appendChild(buildBranchEl(ch)));
+    branch.appendChild(kidsWrap);
+  }
+  return branch;
+}
+
+function applyFilterAndSearch() {
+  const f = mmState.filter;
+  const q = mmState.search.trim().toLowerCase();
+
+  const allBranches = mmTreeRoot.querySelectorAll('.mm-branch');
+  allBranches.forEach(b => {
+    b.classList.remove('dimmed');
+    const card = b.querySelector(':scope > .mm-node');
+    card.classList.remove('highlight');
+  });
+
+  if (f !== 'all') {
+    allBranches.forEach(b => {
+      const rel = b.dataset.rel;
+      if (rel && rel !== f) {
+        b.classList.add('dimmed');
+      } else if (!rel && b.dataset.id !== 'root') {
+        // Check if any descendant matches filter
+        const hasMatch = b.querySelector(`.mm-branch[data-rel="${f}"]`);
+        if (!hasMatch) b.classList.add('dimmed');
+      }
+    });
+  }
+
+  if (q) {
+    allBranches.forEach(b => {
+      const card = b.querySelector(':scope > .mm-node');
+      const txt = card.textContent.toLowerCase();
+      if (txt.includes(q)) {
+        card.classList.add('highlight');
+      }
+    });
+  }
+}
+
+function drawConnectors() {
+  mmSvg.innerHTML = '';
+  const stageRect = mmStage.getBoundingClientRect();
+  const scale = mmState.scale;
+
+  const branches = mmTreeRoot.querySelectorAll('.mm-branch');
+  let maxX = 0, maxY = 0;
+
+  branches.forEach(branch => {
+    if (branch.classList.contains('collapsed')) return;
+    const parentCard = branch.querySelector(':scope > .mm-node');
+    const kidsWrap = branch.querySelector(':scope > .mm-children');
+    if (!parentCard || !kidsWrap) return;
+
+    const pRect = parentCard.getBoundingClientRect();
+    const x1 = (pRect.right - stageRect.left) / scale;
+    const y1 = (pRect.top + pRect.height / 2 - stageRect.top) / scale;
+
+    const childBranches = kidsWrap.querySelectorAll(':scope > .mm-branch');
+    childBranches.forEach(cb => {
+      const cCard = cb.querySelector(':scope > .mm-node');
+      if (!cCard) return;
+      const cRect = cCard.getBoundingClientRect();
+      const x2 = (cRect.left - stageRect.left) / scale;
+      const y2 = (cRect.top + cRect.height / 2 - stageRect.top) / scale;
+
+      maxX = Math.max(maxX, x2 + cRect.width / scale + 80);
+      maxY = Math.max(maxY, y2 + cRect.height / scale + 80);
+
+      const cx = (x1 + x2) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('fill', 'none');
+
+      // 依關係類型給柔和線色
+      let stroke = 'var(--line-color)';
+      const rel = cb.dataset.rel;
+      if (rel === 'sheng') stroke = 'var(--rel-sheng)';
+      else if (rel === 'ke') stroke = 'var(--rel-ke)';
+      else if (rel === 'chong') stroke = 'var(--rel-chong)';
+      else if (rel === 'liuhe') stroke = 'var(--rel-liuhe)';
+      else if (rel === 'sanhe') stroke = 'var(--rel-sanhe)';
+      else if (rel === 'liuhai') stroke = 'var(--rel-liuhai)';
+
+      path.setAttribute('stroke', stroke);
+      path.setAttribute('stroke-width', cb.classList.contains('dimmed') ? '1.2' : '2');
+      path.setAttribute('opacity', cb.classList.contains('dimmed') ? '0.2' : '0.68');
+      mmSvg.appendChild(path);
+    });
+  });
+
+  mmSvg.setAttribute('width', Math.max(maxX, 1200));
+  mmSvg.setAttribute('height', Math.max(maxY, 800));
+}
+
+function updateStageTransform() {
+  mmStage.style.transform = `translate(${mmState.x}px, ${mmState.y}px) scale(${mmState.scale})`;
+}
+
+function fitMindMap() {
+  const vw = mmViewport.clientWidth;
+  const vh = mmViewport.clientHeight;
+  const sw = mmStage.scrollWidth;
+  const sh = mmStage.scrollHeight;
+  if (!sw || !sh) return;
+  const scale = Math.min(Math.max(Math.min((vw - 40) / sw, (vh - 40) / sh), 0.45), 1.0);
+  mmState.scale = Number(scale.toFixed(2));
+  mmState.x = Math.max(16, (vw - sw * mmState.scale) / 2);
+  mmState.y = Math.max(12, (vh - sh * mmState.scale) / 2);
+  updateStageTransform();
+  requestAnimationFrame(drawConnectors);
+}
+
+function renderMindMap(autoFit = false) {
+  mmTreeRoot.innerHTML = '';
+  mmTreeRoot.appendChild(buildBranchEl(MINDMAP_DATA));
+  applyFilterAndSearch();
+  updateStageTransform();
+  requestAnimationFrame(() => {
+    if (autoFit) fitMindMap();
+    else drawConnectors();
+  });
+}
+
+// Pan & Zoom
+let dragging = false, startX = 0, startY = 0;
+mmViewport.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.mm-node')) return;
+  dragging = true;
+  startX = e.clientX - mmState.x;
+  startY = e.clientY - mmState.y;
+});
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  mmState.x = e.clientX - startX;
+  mmState.y = e.clientY - startY;
+  updateStageTransform();
+});
+window.addEventListener('mouseup', () => { dragging = false; });
+
+mmViewport.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 0.08 : -0.08;
+  const next = Math.min(1.6, Math.max(0.35, mmState.scale + delta));
+  const rect = mmViewport.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  mmState.x = mx - (mx - mmState.x) * (next / mmState.scale);
+  mmState.y = my - (my - mmState.y) * (next / mmState.scale);
+  mmState.scale = next;
+  updateStageTransform();
+}, { passive: false });
+
+// Touch pan support
+let lastTouch = null;
+mmViewport.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1 && !e.target.closest('.mm-node')) {
+    lastTouch = { x: e.touches[0].clientX - mmState.x, y: e.touches[0].clientY - mmState.y };
+  }
+}, { passive: true });
+mmViewport.addEventListener('touchmove', (e) => {
+  if (lastTouch && e.touches.length === 1) {
+    mmState.x = e.touches[0].clientX - lastTouch.x;
+    mmState.y = e.touches[0].clientY - lastTouch.y;
+    updateStageTransform();
+  }
+}, { passive: true });
+mmViewport.addEventListener('touchend', () => { lastTouch = null; });
+
+// Toolbar buttons
+document.getElementById('filterPills').addEventListener('click', (e) => {
+  const pill = e.target.closest('.pill');
+  if (!pill) return;
+  document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  mmState.filter = pill.dataset.filter;
+  // 若選特定關係，自動展開所有層級方便聚焦閱讀
+  if (mmState.filter !== 'all') {
+    collapsedSet.clear();
+  }
+  renderMindMap(false);
+});
+
+document.getElementById('mmSearch').addEventListener('input', (e) => {
+  mmState.search = e.target.value;
+  if (mmState.search.trim()) {
+    collapsedSet.clear();
+  }
+  renderMindMap(false);
+});
+
+document.getElementById('btnExpandAll').addEventListener('click', () => {
+  collapsedSet.clear();
+  renderMindMap(true);
+});
+
+document.getElementById('btnCollapseDefault').addEventListener('click', () => {
+  collapsedSet.clear();
+  // 只展開到第 2 層，畫面最精簡
+  function collapseLvl2(node) {
+    if (node.level >= 2 && node.children) collapsedSet.add(node.id);
+    if (node.children) node.children.forEach(collapseLvl2);
+  }
+  collapseLvl2(MINDMAP_DATA);
+  renderMindMap(true);
+});
+
+document.getElementById('btnZoomIn').addEventListener('click', () => {
+  mmState.scale = Math.min(1.6, mmState.scale + 0.12);
+  updateStageTransform();
+});
+document.getElementById('btnZoomOut').addEventListener('click', () => {
+  mmState.scale = Math.max(0.35, mmState.scale - 0.12);
+  updateStageTransform();
+});
+document.getElementById('btnResetView').addEventListener('click', fitMindMap);
+
+/* =========================================================
+   4. 點選速查羅盤（模式二）
+   ========================================================= */
+let selectedKind = 'branch'; // 'stem' | 'branch'
+let selectedId = '子';
+
+const stemButtonsEl = document.getElementById('stemButtons');
+const branchButtonsEl = document.getElementById('branchButtons');
+const detailPanelEl = document.getElementById('detailPanel');
+const compassSvg = document.getElementById('compassSvg');
+const compassTitle = document.getElementById('compassTitle');
+const compassSub = document.getElementById('compassSub');
+const compassLegend = document.getElementById('compassLegend');
+
+function renderSelectorButtons() {
+  stemButtonsEl.innerHTML = STEMS.map(s => `
+    <button class="char-btn el-${s.el} ${selectedKind==='stem' && selectedId===s.id ? 'active':''}" data-kind="stem" data-id="${s.id}">
+      <span class="big">${s.id}</span>
+      <span class="sm">${s.yy}${EL_INFO[s.el].name}</span>
+    </button>
+  `).join('');
+
+  branchButtonsEl.innerHTML = BRANCHES.map(b => `
+    <button class="char-btn el-${b.el} ${selectedKind==='branch' && selectedId===b.id ? 'active':''}" data-kind="branch" data-id="${b.id}">
+      <span class="big">${b.id}</span>
+      <span class="sm">${b.zodiac}・${EL_INFO[b.el].name}</span>
+    </button>
+  `).join('');
+}
+
+function selectChar(kind, id) {
+  selectedKind = kind;
+  selectedId = id;
+  renderSelectorButtons();
+  if (kind === 'stem') {
+    renderStemDetail(id);
+    renderElementPentagon(id);
+  } else {
+    renderBranchDetail(id);
+    renderBranchCompass(id);
+  }
+}
+
+stemButtonsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.char-btn');
+  if (btn) selectChar('stem', btn.dataset.id);
+});
+branchButtonsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.char-btn');
+  if (btn) selectChar('branch', btn.dataset.id);
+});
+
+function renderStemDetail(id) {
+  const s = STEMS.find(x => x.id === id);
+  const el = EL_INFO[s.el];
+  const shengByList = STEMS.filter(x => x.el === el.shengBy);
+  const shengList   = STEMS.filter(x => x.el === el.sheng);
+  const keByList    = STEMS.filter(x => x.el === el.keBy);
+  const keList      = STEMS.filter(x => x.el === el.ke);
+  const chongTarget = s.chong ? STEMS.find(x => x.id === s.chong) : null;
+
+  detailPanelEl.innerHTML = `
+    <div class="profile-banner">
+      <div class="profile-avatar el-${s.el}">${s.id}</div>
+      <div class="profile-info">
+        <h2>${s.id} ${tag(s.yy + el.name, s.el)} <span style="font-size:13px;font-weight:600;color:var(--text-muted)">${s.dir}</span></h2>
+        <p>自然意象：${s.metaphor}</p>
+      </div>
+    </div>
+
+    <div class="rel-cards">
+      <div class="rel-card c-sheng">
+        <div class="rel-card-head"><span class="rel-card-label">誰生我（源頭助力）</span><span class="rbadge rb-sheng">✨ 相生</span></div>
+        <div class="rel-card-main">${shengByList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${EL_INFO[el.shengBy].name}生${el.name}，滋養並支持「${s.id}」的能量來源。</div>
+      </div>
+
+      <div class="rel-card c-sheng">
+        <div class="rel-card-head"><span class="rel-card-label">我生誰（輸出流向）</span><span class="rbadge rb-sheng">✨ 相生</span></div>
+        <div class="rel-card-main">${shengList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${el.name}生${EL_INFO[el.sheng].name}，「${s.id}」主動去滋養與展現的方向。</div>
+      </div>
+
+      <div class="rel-card c-ke">
+        <div class="rel-card-head"><span class="rel-card-label">誰剋我（規則約束）</span><span class="rbadge rb-ke">⚔️ 相剋</span></div>
+        <div class="rel-card-main">${keByList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${EL_INFO[el.keBy].name}剋${el.name}；同性（${keByList.find(x=>x.yy===s.yy).id}）剋力較直接，異性較緩和。</div>
+      </div>
+
+      <div class="rel-card c-ke">
+        <div class="rel-card-head"><span class="rel-card-label">我剋誰（掌控目標）</span><span class="rbadge rb-ke">⚔️ 相剋</span></div>
+        <div class="rel-card-main">${keList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${el.name}剋${EL_INFO[el.ke].name}；同性（${keList.find(x=>x.yy===s.yy).id}）制約最直接。</div>
+      </div>
+
+      <div class="rel-card c-chong" style="grid-column: 1 / -1;">
+        <div class="rel-card-head"><span class="rel-card-label">天干四沖（方位正對沖）</span><span class="rbadge rb-chong">⚡ 相沖</span></div>
+        <div class="rel-card-main">
+          ${chongTarget ? `${tag(s.id, s.el)} ⚡ ${tag(chongTarget.id + ' ' + chongTarget.yy + EL_INFO[chongTarget.el].name, chongTarget.el)}` : '<span style="color:var(--text-muted)">無正沖（中央土）</span>'}
+        </div>
+        <div class="rel-card-note">${s.chongNote}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBranchDetail(id) {
+  const b = BRANCHES.find(x => x.id === id);
+  const el = EL_INFO[b.el];
+  const shengByList = BRANCHES.filter(x => x.el === el.shengBy);
+  const shengList   = BRANCHES.filter(x => x.el === el.sheng);
+  const keByList    = BRANCHES.filter(x => x.el === el.keBy);
+  const keList      = BRANCHES.filter(x => x.el === el.ke);
+  const chongB      = BRANCHES.find(x => x.id === b.chong);
+  const liuheB      = BRANCHES.find(x => x.id === b.liuhe);
+  const liuhaiB     = BRANCHES.find(x => x.id === b.liuhai);
+
+  detailPanelEl.innerHTML = `
+    <div class="profile-banner">
+      <div class="profile-avatar el-${b.el}">${b.id}</div>
+      <div class="profile-info">
+        <h2>${b.id}（${b.zodiac}） ${tag(el.name, b.el)} <span style="font-size:13px;font-weight:600;color:var(--text-muted)">${b.season}</span></h2>
+        <p>特質意象：${b.trait}</p>
+      </div>
+    </div>
+
+    <div class="rel-cards">
+      <div class="rel-card c-chong">
+        <div class="rel-card-head"><span class="rel-card-label">六沖（圓盤正對面）</span><span class="rbadge rb-chong">⚡ 六沖</span></div>
+        <div class="rel-card-main">${tag(b.id + ' ' + b.zodiac, b.el)} ⚡ ${tag(chongB.id + ' ' + chongB.zodiac, chongB.el)}</div>
+        <div class="rel-card-note"><strong>${b.chongType}</strong>：${b.chongNote}</div>
+      </div>
+
+      <div class="rel-card c-liuhe">
+        <div class="rel-card-head"><span class="rel-card-label">六合（橫向牽手）</span><span class="rbadge rb-liuhe">🤝 六合</span></div>
+        <div class="rel-card-main">${tag(b.id + ' ' + b.zodiac, b.el)} 🤝 ${tag(liuheB.id + ' ' + liuheB.zodiac, liuheB.el)} → 合化 ${b.liuheRes}</div>
+        <div class="rel-card-note">${b.liuheNote}</div>
+      </div>
+
+      <div class="rel-card c-sanhe">
+        <div class="rel-card-head"><span class="rel-card-label">三合（正三角鐵三角）</span><span class="rbadge rb-sanhe">🔺 三合</span></div>
+        <div class="rel-card-main">${b.sanhe.map(x => { const item = BRANCHES.find(z=>z.id===x); return tag(item.id + ' ' + item.zodiac, item.el); }).join(' ＋ ')}</div>
+        <div class="rel-card-note"><strong>${b.sanheName}</strong>：以中間字「${b.sanhe[1]}」為核心老大！</div>
+      </div>
+
+      <div class="rel-card c-liuhai">
+        <div class="rel-card-head"><span class="rel-card-label">六害（直向拆台）</span><span class="rbadge rb-liuhai">⚠️ 六害</span></div>
+        <div class="rel-card-main">${tag(b.id + ' ' + b.zodiac, b.el)} ⚠️ ${tag(liuhaiB.id + ' ' + liuhaiB.zodiac, liuhaiB.el)}</div>
+        <div class="rel-card-note">${b.liuhaiWhy}。</div>
+      </div>
+
+      <div class="rel-card c-sheng">
+        <div class="rel-card-head"><span class="rel-card-label">誰生我（本氣相生）</span><span class="rbadge rb-sheng">✨ 相生</span></div>
+        <div class="rel-card-main">${shengByList.map(x => tag(x.id + x.zodiac, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${EL_INFO[el.shengBy].name}生${el.name}。</div>
+      </div>
+
+      <div class="rel-card c-sheng">
+        <div class="rel-card-head"><span class="rel-card-label">我生誰（本氣相生）</span><span class="rbadge rb-sheng">✨ 相生</span></div>
+        <div class="rel-card-main">${shengList.map(x => tag(x.id + x.zodiac, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${el.name}生${EL_INFO[el.sheng].name}。</div>
+      </div>
+
+      <div class="rel-card c-ke">
+        <div class="rel-card-head"><span class="rel-card-label">誰剋我（本氣相剋）</span><span class="rbadge rb-ke">⚔️ 相剋</span></div>
+        <div class="rel-card-main">${keByList.map(x => tag(x.id + x.zodiac, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${EL_INFO[el.keBy].name}剋${el.name}。</div>
+      </div>
+
+      <div class="rel-card c-ke">
+        <div class="rel-card-head"><span class="rel-card-label">我剋誰（本氣相剋）</span><span class="rbadge rb-ke">⚔️ 相剋</span></div>
+        <div class="rel-card-main">${keList.map(x => tag(x.id + x.zodiac, x.el)).join(' ')}</div>
+        <div class="rel-card-note">${el.name}剋${EL_INFO[el.ke].name}。</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ===== Live SVG 1: 十二地支幾何羅盤 ===== */
+// 角度安排：午在 -105° (11:30)，未在 -75° (12:30)，順時針每格 +30°
+// 順序：午(-105), 未(-75), 申(-45), 酉(-15), 戌(15), 亥(45), 子(75), 丑(105), 寅(135), 卯(165), 辰(195), 巳(225)
+const COMPASS_ORDER = ['午','未','申','酉','戌','亥','子','丑','寅','卯','辰','巳'];
+
+function renderBranchCompass(activeId) {
+  compassTitle.textContent = '十二地支幾何記憶羅盤';
+  compassSub.textContent = '橫看六合・直看六害・對面六沖・正三角三合（可點擊圓盤節點）';
+
+  const cx = 180, cy = 180, r = 132;
+  const pos = {};
+  COMPASS_ORDER.forEach((id, idx) => {
+    const deg = -105 + idx * 30;
+    const rad = deg * Math.PI / 180;
+    pos[id] = { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  });
+
+  const b = BRANCHES.find(x => x.id === activeId);
+  const [t1, t2, t3] = b.sanhe;
+
+  let svg = `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="${cx}" y="20" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">南（火）</text>
+    <text x="${cx}" y="352" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">北（水）</text>
+    <text x="16" y="${cy+4}" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">東</text>
+    <text x="344" y="${cy+4}" text-anchor="middle" font-size="11" fill="var(--text-muted)" font-weight="700">西</text>
+  `;
+
+  // 1. 三合正三角形
+  svg += `<polygon points="${pos[t1].x},${pos[t1].y} ${pos[t2].x},${pos[t2].y} ${pos[t3].x},${pos[t3].y}"
+    fill="var(--rel-sanhe)" fill-opacity="0.10" stroke="var(--rel-sanhe)" stroke-width="2" />`;
+
+  // 2. 六沖對角線
+  svg += `<line x1="${pos[b.id].x}" y1="${pos[b.id].y}" x2="${pos[b.chong].x}" y2="${pos[b.chong].y}"
+    stroke="var(--rel-chong)" stroke-width="2.6" stroke-dasharray="6 4" />`;
+
+  // 3. 六合水平線
+  svg += `<line x1="${pos[b.id].x}" y1="${pos[b.id].y}" x2="${pos[b.liuhe].x}" y2="${pos[b.liuhe].y}"
+    stroke="var(--rel-liuhe)" stroke-width="2.8" />`;
+
+  // 4. 六害垂直線
+  svg += `<line x1="${pos[b.id].x}" y1="${pos[b.id].y}" x2="${pos[b.liuhai].x}" y2="${pos[b.liuhai].y}"
+    stroke="var(--rel-liuhai)" stroke-width="2.2" stroke-dasharray="3 3" />`;
+
+  // 繪製 12 節點
+  COMPASS_ORDER.forEach(id => {
+    const item = BRANCHES.find(x => x.id === id);
+    const p = pos[id];
+    const isAct = id === activeId;
+    const isRelated = [b.chong, b.liuhe, b.liuhai, ...b.sanhe].includes(id);
+    const nodeR = isAct ? 24 : 20;
+
+    svg += `
+      <g class="compass-node" data-id="${id}" style="cursor:pointer;">
+        <circle cx="${p.x}" cy="${p.y}" r="${nodeR}"
+          fill="var(--${item.el}-bg)"
+          stroke="${isAct ? 'var(--text)' : 'var(--' + item.el + '-bd)'}"
+          stroke-width="${isAct ? 3 : (isRelated ? 2.2 : 1.2)}"
+          opacity="${isAct || isRelated ? 1 : 0.65}" />
+        <text x="${p.x}" y="${p.y + 1}" text-anchor="middle" dominant-baseline="central"
+          font-size="${isAct ? 17 : 14.5}" font-weight="800" fill="var(--${item.el}-fg)">${id}</text>
+      </g>
+    `;
+  });
+
+  compassSvg.innerHTML = svg;
+  compassSvg.querySelectorAll('.compass-node').forEach(g => {
+    g.addEventListener('click', () => selectChar('branch', g.dataset.id));
+  });
+
+  compassLegend.innerHTML = `
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-chong)"></span>六沖(正對)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-liuhe)"></span>六合(橫向)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-sanhe)"></span>三合(正三角)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-liuhai)"></span>六害(直向)</span>
+  `;
+}
+
+/* ===== Live SVG 2: 天干五行生剋五角星圖 ===== */
+const PENTAGON_ORDER = ['fire', 'earth', 'metal', 'water', 'wood'];
+function renderElementPentagon(activeStemId) {
+  const s = STEMS.find(x => x.id === activeStemId);
+  const el = EL_INFO[s.el];
+  compassTitle.textContent = '五行生剋循環圖（十天干）';
+  compassSub.textContent = '外圈順時針＝相生，內五角星＝相剋';
+
+  const cx = 180, cy = 185, r = 122;
+  const pos = {};
+  PENTAGON_ORDER.forEach((k, idx) => {
+    const deg = -90 + idx * 72;
+    const rad = deg * Math.PI / 180;
+    pos[k] = { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  });
+
+  let svg = `
+    <defs>
+      <marker id="arrSheng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rel-sheng)" />
+      </marker>
+      <marker id="arrKe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rel-ke)" />
+      </marker>
+    </defs>
+  `;
+
+  function shortLine(p1, p2, pad = 34) {
+    const dx = p2.x - p1.x, dy = p2.y - p1.y;
+    const len = Math.hypot(dx, dy);
+    return {
+      x1: p1.x + dx / len * pad, y1: p1.y + dy / len * pad,
+      x2: p2.x - dx / len * pad, y2: p2.y - dy / len * pad
+    };
+  }
+
+  // 外圈相生線
+  PENTAGON_ORDER.forEach(k => {
+    const next = EL_INFO[k].sheng;
+    const isHi = (k === s.el || next === s.el);
+    const L = shortLine(pos[k], pos[next], 36);
+    svg += `<line x1="${L.x1}" y1="${L.y1}" x2="${L.x2}" y2="${L.y2}"
+      stroke="var(--rel-sheng)" stroke-width="${isHi ? 3 : 1.4}" opacity="${isHi ? 1 : 0.3}"
+      marker-end="url(#arrSheng)" />`;
+  });
+
+  // 內圈相剋線
+  PENTAGON_ORDER.forEach(k => {
+    const next = EL_INFO[k].ke;
+    const isHi = (k === s.el || next === s.el);
+    const L = shortLine(pos[k], pos[next], 36);
+    svg += `<line x1="${L.x1}" y1="${L.y1}" x2="${L.x2}" y2="${L.y2}"
+      stroke="var(--rel-ke)" stroke-width="${isHi ? 2.6 : 1.1}" stroke-dasharray="5 4" opacity="${isHi ? 1 : 0.25}"
+      marker-end="url(#arrKe)" />`;
+  });
+
+  // 五行節點
+  PENTAGON_ORDER.forEach(k => {
+    const p = pos[k];
+    const info = EL_INFO[k];
+    const stems = STEMS.filter(x => x.el === k).map(x => x.id).join('');
+    const isAct = k === s.el;
+    svg += `
+      <g>
+        <circle cx="${p.x}" cy="${p.y}" r="${isAct ? 32 : 28}"
+          fill="var(--${k}-bg)" stroke="${isAct ? 'var(--text)' : 'var(--' + k + '-bd)'}" stroke-width="${isAct ? 3 : 1.8}" />
+        <text x="${p.x}" y="${p.y - 6}" text-anchor="middle" font-size="16" font-weight="900" fill="var(--${k}-fg)">${info.name}</text>
+        <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--${k}-fg)">${stems}</text>
+      </g>
+    `;
+  });
+
+  compassSvg.innerHTML = svg;
+  compassLegend.innerHTML = `
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-sheng)"></span>外圈順時針：相生</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-ke)"></span>內星虛線：相剋</span>
+  `;
+}
+
+/* =========================================================
+   5. 頁籤切換、深淺色切換、列印速查表產生
+   ========================================================= */
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.view;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + target).classList.add('active');
+    if (target === 'mindmap') {
+      requestAnimationFrame(drawConnectors);
+    }
+  });
+});
+
+const btnTheme = document.getElementById('btnTheme');
+btnTheme.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    btnTheme.textContent = '🌙 深色';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btnTheme.textContent = '☀️ 淺色';
+  }
+  requestAnimationFrame(drawConnectors);
+});
+
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+function buildPrintSheet() {
+  document.getElementById('printSheet').innerHTML = `
+    <h1>天干地支「生・剋・沖・六合・三合・六害」速查總表</h1>
+    <div class="print-grid">
+      <div class="print-box">
+        <h2>一、五行底層邏輯</h2>
+        <ul>
+          <li><strong>相生（順時針接力）</strong>：木生火 → 火生土 → 土生金 → 金生水 → 水生木</li>
+          <li><strong>相剋（隔一位制約）</strong>：木剋土 → 土剋水 → 水剋火 → 火剋金 → 金剋木</li>
+        </ul>
+      </div>
+      <div class="print-box">
+        <h2>二、十天干（屬性・生剋・四沖）</h2>
+        <ul>
+          <li><strong>五行</strong>：甲乙木、丙丁火、戊己土、庚辛金、壬癸水（前陽後陰）</li>
+          <li><strong>相生</strong>：甲乙生丙丁、丙丁生戊己、戊己生庚辛、庚辛生壬癸、壬癸生甲乙</li>
+          <li><strong>相剋</strong>：甲乙剋戊己、戊己剋壬癸、壬癸剋丙丁、丙丁剋庚辛、庚辛剋甲乙</li>
+          <li><strong>四沖</strong>：甲庚沖、乙辛沖、丙壬沖、丁癸沖（戊己居中土不沖）</li>
+        </ul>
+      </div>
+      <div class="print-box">
+        <h2>三、十二地支屬性・生剋・六沖</h2>
+        <ul>
+          <li><strong>五行</strong>：寅卯木、巳午火、辰戌丑未土（辰丑濕／未戌燥）、申酉金、亥子水</li>
+          <li><strong>相生／相剋</strong>：直接依上述本氣五行套用五行生剋</li>
+          <li><strong>六沖（對面）</strong>：子午沖、卯酉沖（四正）；寅申沖、巳亥沖（四生）；辰戌沖、丑未沖（四庫）</li>
+        </ul>
+      </div>
+      <div class="print-box">
+        <h2>四、十二地支六合・三合・六害</h2>
+        <ul>
+          <li><strong>六合（橫向）</strong>：子丑合土、寅亥合木、卯戌合火、辰酉合金、巳申合水、午未合土火</li>
+          <li><strong>三合（正三角）</strong>：申子辰水局、亥卯未木局、寅午戌火局、巳酉丑金局（看中間字定五行）</li>
+          <li><strong>六害（直向拆台）</strong>：子未害、丑午害、寅巳害、卯辰害、申亥害、酉戌害（沖掉六合夥伴即相害）</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+// 初始啟動
+buildPrintSheet();
+renderMindMap(true);
+selectChar('branch', '子');
+window.addEventListener('resize', () => {
+  if (document.getElementById('view-mindmap').classList.contains('active')) {
+    drawConnectors();
+  }
+});
+</script>
+</body>
+</html>
