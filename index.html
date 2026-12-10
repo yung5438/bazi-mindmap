@@ -23,10 +23,11 @@
     --metal-bg: #eef2f6; --metal-fg: #475569; --metal-bd: #cbd5e1;
     --water-bg: #e6f1fe; --water-fg: #1d4ed8; --water-bd: #93c5fd;
 
-    /* 六大關係配色 */
+    /* 七大關係配色 */
     --rel-sheng: #15803d; --rel-sheng-bg: #dcfce7;
     --rel-ke: #c2410c; --rel-ke-bg: #ffedd5;
     --rel-chong: #be123c; --rel-chong-bg: #ffe4e6;
+    --rel-wuhe: #7e22ce; --rel-wuhe-bg: #f3e8ff;
     --rel-liuhe: #be185d; --rel-liuhe-bg: #fce7f3;
     --rel-sanhe: #1d4ed8; --rel-sanhe-bg: #dbeafe;
     --rel-liuhai: #4b5563; --rel-liuhai-bg: #f3f4f6;
@@ -53,6 +54,7 @@
     --rel-sheng: #4ade80; --rel-sheng-bg: #143624;
     --rel-ke: #fb923c; --rel-ke-bg: #3d2111;
     --rel-chong: #fb7185; --rel-chong-bg: #3e1722;
+    --rel-wuhe: #c084fc; --rel-wuhe-bg: #311a47;
     --rel-liuhe: #f472b6; --rel-liuhe-bg: #3d182d;
     --rel-sanhe: #60a5fa; --rel-sanhe-bg: #172b4d;
     --rel-liuhai: #d1d5db; --rel-liuhai-bg: #31343d;
@@ -191,6 +193,7 @@
   .rb-sheng { background: var(--rel-sheng-bg); color: var(--rel-sheng); }
   .rb-ke { background: var(--rel-ke-bg); color: var(--rel-ke); }
   .rb-chong { background: var(--rel-chong-bg); color: var(--rel-chong); }
+  .rb-wuhe { background: var(--rel-wuhe-bg); color: var(--rel-wuhe); }
   .rb-liuhe { background: var(--rel-liuhe-bg); color: var(--rel-liuhe); }
   .rb-sanhe { background: var(--rel-sanhe-bg); color: var(--rel-sanhe); }
   .rb-liuhai { background: var(--rel-liuhai-bg); color: var(--rel-liuhai); }
@@ -245,6 +248,7 @@
   .pill[data-filter="sheng"].active { background: var(--rel-sheng); border-color: var(--rel-sheng); color: #fff; }
   .pill[data-filter="ke"].active { background: var(--rel-ke); border-color: var(--rel-ke); color: #fff; }
   .pill[data-filter="chong"].active { background: var(--rel-chong); border-color: var(--rel-chong); color: #fff; }
+  .pill[data-filter="wuhe"].active { background: var(--rel-wuhe); border-color: var(--rel-wuhe); color: #fff; }
   .pill[data-filter="liuhe"].active { background: var(--rel-liuhe); border-color: var(--rel-liuhe); color: #fff; }
   .pill[data-filter="sanhe"].active { background: var(--rel-sanhe); border-color: var(--rel-sanhe); color: #fff; }
   .pill[data-filter="liuhai"].active { background: var(--rel-liuhai); border-color: var(--rel-liuhai); color: #fff; }
@@ -579,6 +583,7 @@
   .rel-card.c-sheng { border-top-color: var(--rel-sheng); }
   .rel-card.c-ke { border-top-color: var(--rel-ke); }
   .rel-card.c-chong { border-top-color: var(--rel-chong); }
+  .rel-card.c-wuhe { border-top-color: var(--rel-wuhe); }
   .rel-card.c-liuhe { border-top-color: var(--rel-liuhe); }
   .rel-card.c-sanhe { border-top-color: var(--rel-sanhe); }
   .rel-card.c-liuhai { border-top-color: var(--rel-liuhai); }
@@ -655,6 +660,7 @@
         <button class="pill" data-filter="sheng">✨ 相生</button>
         <button class="pill" data-filter="ke">⚔️ 相剋</button>
         <button class="pill" data-filter="chong">⚡ 相沖</button>
+        <button class="pill" data-filter="wuhe">💞 五合</button>
         <button class="pill" data-filter="liuhe">🤝 六合</button>
         <button class="pill" data-filter="sanhe">🔺 三合</button>
         <button class="pill" data-filter="liuhai">⚠️ 六害</button>
@@ -722,16 +728,26 @@ const EL_INFO = {
 };
 
 const STEMS = [
-  { id: '甲', el: 'wood',  yy: '陽', dir: '東方', metaphor: '參天大樹（挺拔正直、領導力強）', chong: '庚', chongNote: '陽木 vs 陽金：斧頭砍大樹，正面硬碰硬' },
-  { id: '乙', el: 'wood',  yy: '陰', dir: '東方', metaphor: '柔軟花草（靈活柔韌、善於協調）', chong: '辛', chongNote: '陰木 vs 陰金：剪刀修花草，細膩卻帶痛感' },
-  { id: '丙', el: 'fire',  yy: '陽', dir: '南方', metaphor: '熾熱太陽（熱情大方、光芒四射）', chong: '壬', chongNote: '陽火 vs 陽水：江海衝太陽，水火正面交鋒' },
-  { id: '丁', el: 'fire',  yy: '陰', dir: '南方', metaphor: '溫暖燭火（細心溫柔、照亮人心）', chong: '癸', chongNote: '陰火 vs 陰水：雨露熄燭火，情緒容易波動' },
-  { id: '戊', el: 'earth', yy: '陽', dir: '中央', metaphor: '穩重高山（厚重可靠、講究信用）', chong: null, chongNote: '戊土居中央，沒有東西或南北對立面，不參與正沖' },
-  { id: '己', el: 'earth', yy: '陰', dir: '中央', metaphor: '肥沃田園（包容滋養、細膩務實）', chong: null, chongNote: '己土居中央，沒有東西或南北對立面，不參與正沖' },
-  { id: '庚', el: 'metal', yy: '陽', dir: '西方', metaphor: '剛毅刀斧（果斷講義氣、改革力強）', chong: '甲', chongNote: '陽金 vs 陽木：斧頭砍大樹，正面硬碰硬' },
-  { id: '辛', el: 'metal', yy: '陰', dir: '西方', metaphor: '精緻珠寶（優雅愛面子、重視細節）', chong: '乙', chongNote: '陰金 vs 陰木：剪刀修花草，細膩卻帶痛感' },
-  { id: '壬', el: 'water', yy: '陽', dir: '北方', metaphor: '奔騰江海（聰明大度、見識廣博）', chong: '丙', chongNote: '陽水 vs 陽火：江海衝太陽，水火正面交鋒' },
-  { id: '癸', el: 'water', yy: '陰', dir: '北方', metaphor: '細密雨露（溫潤敏感、直覺力佳）', chong: '丁', chongNote: '陰水 vs 陰火：雨露熄燭火，情緒容易波動' }
+  { id: '甲', el: 'wood',  yy: '陽', dir: '東方', metaphor: '參天大樹（挺拔正直、領導力強）', chong: '庚', chongNote: '陽木 vs 陽金：斧頭砍大樹，正面硬碰硬',
+    wuhe: '己', wuheRes: '土', wuheResEl: 'earth', wuheName: '甲己合化土（中正之合）', wuheNote: '陽木與陰土異性相吸，講究誠信、安分守己、格局方正' },
+  { id: '乙', el: 'wood',  yy: '陰', dir: '東方', metaphor: '柔軟花草（靈活柔韌、善於協調）', chong: '辛', chongNote: '陰木 vs 陰金：剪刀修花草，細膩卻帶痛感',
+    wuhe: '庚', wuheRes: '金', wuheResEl: 'metal', wuheName: '乙庚合化金（仁義之合）', wuheNote: '陽金與陰木剛柔並濟，重視原則、果決重情義' },
+  { id: '丙', el: 'fire',  yy: '陽', dir: '南方', metaphor: '熾熱太陽（熱情大方、光芒四射）', chong: '壬', chongNote: '陽火 vs 陽水：江海衝太陽，水火正面交鋒',
+    wuhe: '辛', wuheRes: '水', wuheResEl: 'water', wuheName: '丙辛合化水（威制之合）', wuheNote: '陽火融化陰金，剛柔相濟、具威嚴與迷人魅力' },
+  { id: '丁', el: 'fire',  yy: '陰', dir: '南方', metaphor: '溫暖燭火（細心溫柔、照亮人心）', chong: '癸', chongNote: '陰火 vs 陰水：雨露熄燭火，情緒容易波動',
+    wuhe: '壬', wuheRes: '木', wuheResEl: 'wood', wuheName: '丁壬合化木（淫匿／仁壽之合）', wuheNote: '陽水與陰火相吸，感性浪漫、心思細膩重感情' },
+  { id: '戊', el: 'earth', yy: '陽', dir: '中央', metaphor: '穩重高山（厚重可靠、講究信用）', chong: null, chongNote: '戊土居中央，沒有東西或南北對立面，不參與正沖',
+    wuhe: '癸', wuheRes: '火', wuheResEl: 'fire', wuheName: '戊癸合化火（無情／老少配）', wuheNote: '陽土與陰水結合，務實與靈動互補，重視現實條件與外表' },
+  { id: '己', el: 'earth', yy: '陰', dir: '中央', metaphor: '肥沃田園（包容滋養、細膩務實）', chong: null, chongNote: '己土居中央，沒有東西或南北對立面，不參與正沖',
+    wuhe: '甲', wuheRes: '土', wuheResEl: 'earth', wuheName: '甲己合化土（中正之合）', wuheNote: '陽木與陰土異性相吸，講究誠信、安分守己、格局方正' },
+  { id: '庚', el: 'metal', yy: '陽', dir: '西方', metaphor: '剛毅刀斧（果斷講義氣、改革力強）', chong: '甲', chongNote: '陽金 vs 陽木：斧頭砍大樹，正面硬碰硬',
+    wuhe: '乙', wuheRes: '金', wuheResEl: 'metal', wuheName: '乙庚合化金（仁義之合）', wuheNote: '陽金與陰木剛柔並濟，重視原則、果決重情義' },
+  { id: '辛', el: 'metal', yy: '陰', dir: '西方', metaphor: '精緻珠寶（優雅愛面子、重視細節）', chong: '乙', chongNote: '陰金 vs 陰木：剪刀修花草，細膩卻帶痛感',
+    wuhe: '丙', wuheRes: '水', wuheResEl: 'water', wuheName: '丙辛合化水（威制之合）', wuheNote: '陽火融化陰金，剛柔相濟、具威嚴與迷人魅力' },
+  { id: '壬', el: 'water', yy: '陽', dir: '北方', metaphor: '奔騰江海（聰明大度、見識廣博）', chong: '丙', chongNote: '陽水 vs 陽火：江海衝太陽，水火正面交鋒',
+    wuhe: '丁', wuheRes: '木', wuheResEl: 'wood', wuheName: '丁壬合化木（淫匿／仁壽之合）', wuheNote: '陽水與陰火相吸，感性浪漫、心思細膩重感情' },
+  { id: '癸', el: 'water', yy: '陰', dir: '北方', metaphor: '細密雨露（溫潤敏感、直覺力佳）', chong: '丁', chongNote: '陰水 vs 陰火：雨露熄燭火，情緒容易波動',
+    wuhe: '戊', wuheRes: '火', wuheResEl: 'fire', wuheName: '戊癸合化火（無情／老少配）', wuheNote: '陽土與陰水結合，務實與靈動互補，重視現實條件與外表' }
 ];
 
 // 十二地支：採用「午在 11:30、未在 12:30」順時針羅盤排列
@@ -809,7 +825,7 @@ function tag(text, el) {
 const MINDMAP_DATA = {
   id: 'root',
   title: '天干地支全關係心智圖',
-  sub: '生・剋・沖・六合・三合・六害 一圖秒懂',
+  sub: '生・剋・沖・五合・六合・三合・六害 一圖秒懂',
   level: 0,
   children: [
     {
@@ -909,6 +925,20 @@ const MINDMAP_DATA = {
             { id: 'tgc2', rel: 'chong', level: 3, title: `${tag('乙','wood')} ⚡ ${tag('辛','metal')}`, sub: '陰木 vs 陰金（東 vs 西，剪刀修花草）' },
             { id: 'tgc3', rel: 'chong', level: 3, title: `${tag('丙','fire')} ⚡ ${tag('壬','water')}`, sub: '陽火 vs 陽水（南 vs 北，江海滅太陽）' },
             { id: 'tgc4', rel: 'chong', level: 3, title: `${tag('丁','fire')} ⚡ ${tag('癸','water')}`, sub: '陰火 vs 陰水（南 vs 北，雨露熄燭火）' }
+          ]
+        },
+        {
+          id: 'tg-wuhe',
+          rel: 'wuhe',
+          title: '<span class="rbadge rb-wuhe">💞 天干五合</span> 陽陰牽手合化（相差 5 位）',
+          sub: '超好背口訣：合化結果「土→金→水→木→火」剛好順著五行相生！',
+          level: 2,
+          children: [
+            { id: 'tgw1', rel: 'wuhe', level: 3, title: `${tag('甲 陽木','wood')} 💞 ${tag('己 陰土','earth')} → 合化 ${tag('土','earth')}`, sub: '中正之合：講究誠信、安分守己、格局方正' },
+            { id: 'tgw2', rel: 'wuhe', level: 3, title: `${tag('乙 陰木','wood')} 💞 ${tag('庚 陽金','metal')} → 合化 ${tag('金','metal')}`, sub: '仁義之合：剛柔並濟、重視原則與情義' },
+            { id: 'tgw3', rel: 'wuhe', level: 3, title: `${tag('丙 陽火','fire')} 💞 ${tag('辛 陰金','metal')} → 合化 ${tag('水','water')}`, sub: '威制之合：熱情融化冷峻、具威嚴與魅力' },
+            { id: 'tgw4', rel: 'wuhe', level: 3, title: `${tag('丁 陰火','fire')} 💞 ${tag('壬 陽水','water')} → 合化 ${tag('木','wood')}`, sub: '淫匿／仁壽之合：感性浪漫、心思細膩重情' },
+            { id: 'tgw5', rel: 'wuhe', level: 3, title: `${tag('戊 陽土','earth')} 💞 ${tag('癸 陰水','water')} → 合化 ${tag('火','fire')}`, sub: '無情／老少配：務實與靈動結合、重實際價值' }
           ]
         }
       ]
@@ -1160,6 +1190,7 @@ function drawConnectors() {
       if (rel === 'sheng') stroke = 'var(--rel-sheng)';
       else if (rel === 'ke') stroke = 'var(--rel-ke)';
       else if (rel === 'chong') stroke = 'var(--rel-chong)';
+      else if (rel === 'wuhe') stroke = 'var(--rel-wuhe)';
       else if (rel === 'liuhe') stroke = 'var(--rel-liuhe)';
       else if (rel === 'sanhe') stroke = 'var(--rel-sanhe)';
       else if (rel === 'liuhai') stroke = 'var(--rel-liuhai)';
@@ -1357,6 +1388,7 @@ function renderStemDetail(id) {
   const keByList    = STEMS.filter(x => x.el === el.keBy);
   const keList      = STEMS.filter(x => x.el === el.ke);
   const chongTarget = s.chong ? STEMS.find(x => x.id === s.chong) : null;
+  const wuheTarget  = STEMS.find(x => x.id === s.wuhe);
 
   detailPanelEl.innerHTML = `
     <div class="profile-banner">
@@ -1368,6 +1400,20 @@ function renderStemDetail(id) {
     </div>
 
     <div class="rel-cards">
+      <div class="rel-card c-wuhe">
+        <div class="rel-card-head"><span class="rel-card-label">天干五合（陰陽牽手合化）</span><span class="rbadge rb-wuhe">💞 五合</span></div>
+        <div class="rel-card-main">${tag(s.id, s.el)} 💞 ${tag(wuheTarget.id + ' ' + wuheTarget.yy + EL_INFO[wuheTarget.el].name, wuheTarget.el)} → 合化 ${tag(s.wuheRes, s.wuheResEl)}</div>
+        <div class="rel-card-note"><strong>${s.wuheName}</strong>：${s.wuheNote}。</div>
+      </div>
+
+      <div class="rel-card c-chong">
+        <div class="rel-card-head"><span class="rel-card-label">天干四沖（方位正對沖）</span><span class="rbadge rb-chong">⚡ 相沖</span></div>
+        <div class="rel-card-main">
+          ${chongTarget ? `${tag(s.id, s.el)} ⚡ ${tag(chongTarget.id + ' ' + chongTarget.yy + EL_INFO[chongTarget.el].name, chongTarget.el)}` : '<span style="color:var(--text-muted)">無正沖（中央土）</span>'}
+        </div>
+        <div class="rel-card-note">${s.chongNote}</div>
+      </div>
+
       <div class="rel-card c-sheng">
         <div class="rel-card-head"><span class="rel-card-label">誰生我（源頭助力）</span><span class="rbadge rb-sheng">✨ 相生</span></div>
         <div class="rel-card-main">${shengByList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
@@ -1390,14 +1436,6 @@ function renderStemDetail(id) {
         <div class="rel-card-head"><span class="rel-card-label">我剋誰（掌控目標）</span><span class="rbadge rb-ke">⚔️ 相剋</span></div>
         <div class="rel-card-main">${keList.map(x => tag(x.id + ' ' + x.yy + EL_INFO[x.el].name, x.el)).join(' ')}</div>
         <div class="rel-card-note">${el.name}剋${EL_INFO[el.ke].name}；同性（${keList.find(x=>x.yy===s.yy).id}）制約最直接。</div>
-      </div>
-
-      <div class="rel-card c-chong" style="grid-column: 1 / -1;">
-        <div class="rel-card-head"><span class="rel-card-label">天干四沖（方位正對沖）</span><span class="rbadge rb-chong">⚡ 相沖</span></div>
-        <div class="rel-card-main">
-          ${chongTarget ? `${tag(s.id, s.el)} ⚡ ${tag(chongTarget.id + ' ' + chongTarget.yy + EL_INFO[chongTarget.el].name, chongTarget.el)}` : '<span style="color:var(--text-muted)">無正沖（中央土）</span>'}
-        </div>
-        <div class="rel-card-note">${s.chongNote}</div>
       </div>
     </div>
   `;
@@ -1609,6 +1647,14 @@ function renderElementPentagon(activeStemId) {
       marker-end="url(#arrKe)" />`;
   });
 
+  // 五合紫色高亮連線
+  const wuheObj = STEMS.find(x => x.id === s.wuhe);
+  if (wuheObj) {
+    const L = shortLine(pos[s.el], pos[wuheObj.el], 34);
+    svg += `<line x1="${L.x1}" y1="${L.y1}" x2="${L.x2}" y2="${L.y2}"
+      stroke="var(--rel-wuhe)" stroke-width="3.2" opacity="0.92" />`;
+  }
+
   // 五行節點
   PENTAGON_ORDER.forEach(k => {
     const p = pos[k];
@@ -1629,6 +1675,7 @@ function renderElementPentagon(activeStemId) {
   compassLegend.innerHTML = `
     <span class="legend-item"><span class="legend-dot" style="background:var(--rel-sheng)"></span>外圈順時針：相生</span>
     <span class="legend-item"><span class="legend-dot" style="background:var(--rel-ke)"></span>內星虛線：相剋</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rel-wuhe)"></span>紫線：天干五合（${s.id}${s.wuhe}合${s.wuheRes}）</span>
   `;
 }
 
@@ -1675,12 +1722,13 @@ function buildPrintSheet() {
         </ul>
       </div>
       <div class="print-box">
-        <h2>二、十天干（屬性・生剋・四沖）</h2>
+        <h2>二、十天干（屬性・生剋・四沖・五合）</h2>
         <ul>
           <li><strong>五行</strong>：甲乙木、丙丁火、戊己土、庚辛金、壬癸水（前陽後陰）</li>
           <li><strong>相生</strong>：甲乙生丙丁、丙丁生戊己、戊己生庚辛、庚辛生壬癸、壬癸生甲乙</li>
           <li><strong>相剋</strong>：甲乙剋戊己、戊己剋壬癸、壬癸剋丙丁、丙丁剋庚辛、庚辛剋甲乙</li>
           <li><strong>四沖</strong>：甲庚沖、乙辛沖、丙壬沖、丁癸沖（戊己居中土不沖）</li>
+          <li><strong>五合（相差 5 位）</strong>：甲己合土、乙庚合金、丙辛合水、丁壬合木、戊癸合火（合化順行「土→金→水→木→火」）</li>
         </ul>
       </div>
       <div class="print-box">
