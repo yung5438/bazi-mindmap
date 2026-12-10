@@ -1573,7 +1573,7 @@
           <button class="cw-subtab active" data-cwpanel="strong">👑 從旺格（一行得氣格）</button>
           <button class="cw-subtab" data-cwpanel="weak">🌊 從弱格（棄命從格・擴充預留）</button>
         </div>
-        <span class="cw-badge-source">📖 依課程講義 p40–p42、p67–p71 精修對齊</span>
+        <span class="cw-badge-source">📖 依課程講義 p41–p42、p67–p71 精修對齊</span>
       </div>
 
       <!-- SUB-PANEL A: 從旺格完整教學 -->
@@ -1629,26 +1629,6 @@
               <strong>原局月支逢沖</strong>：反成一生破敗、六親無緣之低劣命格。
             </div>
           </div>
-
-          <details class="cw-details">
-            <summary>
-              <span>🔍 點此展開：講義 p40「從強格」vs.「從旺格」辨析 ＆ 犯旺流年應對心法</span>
-              <span style="font-size:12px;font-weight:600;color:var(--text-muted);">含辛金從強格經典命例</span>
-            </summary>
-            <div class="cw-compare-grid">
-              <div class="cw-compare-box">
-                <strong>🏛️ 從強格（貴格・講義 p40）</strong>
-                <p style="margin:6px 0;">日主極旺（90%+），<strong>滿盤印綬與比劫並重</strong>，絕對不見官殺（見殺即非從強格）。喜印星、比劫；大忌官殺與財星（貪財壞印）。</p>
-                <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">📌 講義命例（民國 47 年農曆 8/21 丑時）：全盤四土四金、土金一氣</div>
-                <div id="cwCongQiangPillars"></div>
-              </div>
-              <div class="cw-compare-box">
-                <strong>⚡ 從旺格（一行得氣格）＆ 犯旺流年心法</strong>
-                <p style="margin:6px 0;"><strong>與從強格差異</strong>：從旺格是局中<strong>比劫太旺（比太多）</strong>、純同氣成勢，特別喜<strong>食傷洩秀</strong>（如高鐵洩洪道與發動機）。</p>
-                <p style="margin:6px 0;"><strong>⚠️ 衰神衝旺（小綿羊衝進獅子群）</strong>：實戰心法叮嚀——專旺／從強格逢微弱官殺流年，切忌硬碰硬對抗體制或衝動決策，最佳策略為「<strong>裝傻、低調、絕不正面對決</strong>」。</p>
-              </div>
-            </div>
-          </details>
         </div>
 
         <!-- 模組 2：五行專旺五格深度詳解卡片牆 -->
@@ -3410,17 +3390,6 @@ let cwJiaseSeason = 'chen';
 let cwQuizIdx = 0;
 let cwQuizAnswered = {};
 
-function renderCongQiangExample() {
-  const el = document.getElementById('cwCongQiangPillars');
-  if (!el) return;
-  el.innerHTML = renderPillarsHtml([
-    { gz: '戊戌', note: '正印 / 燥土印' },
-    { gz: '辛酉', note: '比肩 / 建祿' },
-    { gz: '辛丑', note: '日主 / 濕土印' },
-    { gz: '己丑', note: '偏印 / 濕土印' }
-  ]);
-}
-
 function renderCwFiveTabs() {
   const wrap = document.getElementById('cwFiveTabs');
   wrap.innerHTML = CONGWANG_PATTERNS.map(p => `
@@ -3729,7 +3698,6 @@ function initCongWang() {
       document.getElementById('cwPanel-' + btn.dataset.cwpanel).classList.add('active');
     });
   });
-  renderCongQiangExample();
   renderCwFiveTabs();
   renderCwSpotlight();
   renderCwFlowAndMatrix();
