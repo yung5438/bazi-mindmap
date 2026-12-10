@@ -888,6 +888,514 @@
     font-family: inherit;
   }
 
+  /* ===== MODE 4: SPECIAL PATTERNS (CONGWANG) ===== */
+  #view-congwang {
+    overflow-y: auto;
+    padding: 18px 20px 44px;
+  }
+  .cw-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .cw-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+  }
+  .cw-subtab-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cw-subtab {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .cw-subtab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .cw-badge-source {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .cw-panel { display: none; flex-direction: column; gap: 18px; }
+  .cw-panel.active { display: flex; }
+
+  .cw-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .cw-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .cw-sec-title {
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cw-sec-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* Hero & Percent Scale */
+  .cw-hero {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border-left: 5px solid var(--accent);
+  }
+  .cw-hero-def {
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .cw-motto {
+    background: var(--earth-bg);
+    color: var(--earth-fg);
+    border: 1px solid var(--earth-bd);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .cw-scale {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr 1fr;
+    gap: 8px;
+  }
+  .cw-scale-seg {
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .cw-scale-seg.is-weak { border-color: var(--water-bd); background: var(--water-bg); color: var(--water-fg); }
+  .cw-scale-seg.is-normal { border-color: var(--border); background: var(--surface); color: var(--text); }
+  .cw-scale-seg.is-strong { border-color: var(--fire-bd); background: var(--fire-bg); color: var(--fire-fg); font-weight: 700; }
+  .cw-scale-seg strong { display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* 5 Core Rules Grid */
+  .cw-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .cw-rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .cw-rule-card.is-warn {
+    background: var(--fire-bg);
+    border-color: var(--fire-bd);
+  }
+  .cw-rule-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 13.5px;
+    margin-bottom: 5px;
+  }
+
+  /* Collapsible Supplement */
+  .cw-details {
+    margin-top: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+  }
+  .cw-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cw-details summary::-webkit-details-marker { display: none; }
+  .cw-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .cw-compare-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* 5 Pattern Selector Cards */
+  .cw-five-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .cw-pat-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .cw-pat-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .cw-pat-btn.active { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .cw-pat-btn[data-el="wood"].active { background: var(--wood-bg); border-color: var(--wood-fg); color: var(--wood-fg); }
+  .cw-pat-btn[data-el="fire"].active { background: var(--fire-bg); border-color: var(--fire-fg); color: var(--fire-fg); }
+  .cw-pat-btn[data-el="earth"].active { background: var(--earth-bg); border-color: var(--earth-fg); color: var(--earth-fg); }
+  .cw-pat-btn[data-el="metal"].active { background: var(--metal-bg); border-color: var(--metal-fg); color: var(--metal-fg); }
+  .cw-pat-btn[data-el="water"].active { background: var(--water-bg); border-color: var(--water-fg); color: var(--water-fg); }
+  .cw-pat-name { font-size: 15px; font-weight: 800; }
+  .cw-pat-meta { font-size: 11.5px; opacity: 0.85; }
+
+  /* Spotlight Detail */
+  .cw-spotlight {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: var(--surface-2);
+  }
+  .cw-spot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cw-spot-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cw-spot-title { font-size: 20px; font-weight: 800; }
+  .cw-spot-sub { font-size: 13px; color: var(--text-muted); }
+  .cw-spot-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cw-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+  .cw-pill.good { background: var(--wood-bg); color: var(--wood-fg); border-color: var(--wood-bd); }
+  .cw-pill.use { background: var(--water-bg); color: var(--water-fg); border-color: var(--water-bd); }
+  .cw-pill.bad { background: var(--fire-bg); color: var(--fire-fg); border-color: var(--fire-bd); }
+  .cw-pill.gold { background: var(--earth-bg); color: var(--earth-fg); border-color: var(--earth-bd); }
+
+  .cw-spot-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+  }
+  .cw-info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.3px;
+    line-height: 1.65;
+  }
+  .cw-info-box h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+  .cw-info-box ul { padding-left: 18px; }
+  .cw-info-box li { margin-bottom: 4px; }
+
+  /* Four Pillars Display */
+  .cw-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 8px;
+  }
+  .cw-pillar {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .cw-pillar.is-day {
+    border: 2px solid var(--accent);
+  }
+  .cw-pillar-lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
+  .cw-char {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 2px auto;
+    border: 1px solid transparent;
+  }
+  .cw-char.el-wood { background: var(--wood-bg); color: var(--wood-fg); border-color: var(--wood-bd); }
+  .cw-char.el-fire { background: var(--fire-bg); color: var(--fire-fg); border-color: var(--fire-bd); }
+  .cw-char.el-earth { background: var(--earth-bg); color: var(--earth-fg); border-color: var(--earth-bd); }
+  .cw-char.el-metal { background: var(--metal-bg); color: var(--metal-fg); border-color: var(--metal-bd); }
+  .cw-char.el-water { background: var(--water-bg); color: var(--water-fg); border-color: var(--water-bd); }
+  .cw-pillar-note { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* Jiase Four Seasons Switcher */
+  .cw-season-box {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--earth-bd);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .cw-season-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0 10px;
+  }
+  .cw-season-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cw-season-btn.active {
+    background: var(--earth-fg);
+    color: #fff;
+    border-color: var(--earth-fg);
+  }
+  .cw-season-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .cw-season-cell {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+  }
+
+  /* Flow Diagram & Matrix */
+  .cw-flow-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .cw-flow-svg-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .cw-table-wrap { overflow-x: auto; }
+  .cw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+  }
+  .cw-table th, .cw-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .cw-table th {
+    background: var(--surface-2);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .cw-table tr.is-selected td {
+    background: var(--earth-bg);
+  }
+
+  /* Interactive Checker & Quiz */
+  .cw-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cw-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cw-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .cw-field select {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .cw-checker-result {
+    border-radius: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .cw-checker-result.res-true { background: var(--wood-bg); border-color: var(--wood-bd); }
+  .cw-checker-result.res-fake { background: var(--earth-bg); border-color: var(--earth-bd); }
+  .cw-checker-result.res-broken { background: var(--fire-bg); border-color: var(--fire-bd); }
+  .cw-res-title { font-size: 15px; font-weight: 800; margin-bottom: 5px; }
+
+  .cw-quiz-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cw-quiz-q {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .cw-quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .cw-quiz-opt {
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.14s ease;
+  }
+  .cw-quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .cw-quiz-opt.is-correct { background: var(--wood-bg); border-color: var(--wood-fg); color: var(--wood-fg); font-weight: 700; }
+  .cw-quiz-opt.is-wrong { background: var(--fire-bg); border-color: var(--fire-fg); color: var(--fire-fg); }
+  .cw-quiz-exp {
+    font-size: 12.8px;
+    line-height: 1.6;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+  }
+  .cw-quiz-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  /* Reserved Weak Panel */
+  .cw-weak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .cw-weak-card {
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 920px) {
+    .cw-five-tabs { grid-template-columns: repeat(2, 1fr); }
+    .cw-spot-grid, .cw-flow-layout, .cw-tools-grid, .cw-compare-grid, .cw-scale { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .cw-form-grid { grid-template-columns: 1fr; }
+  }
+
   /* ===== Print Styles ===== */
   .print-only { display: none; }
   @media print {
@@ -937,7 +1445,7 @@
     </div>
     <div>
       <h1>八字教學交流</h1>
-      <small>天干地支生剋沖合害・十神圖像速背・點擊即時速查</small>
+      <small>天干地支生剋沖合害・十神圖像速背・特別格局（從旺格）</small>
     </div>
   </div>
 
@@ -945,6 +1453,7 @@
     <button class="mode-tab active" data-view="mindmap">🧠 互動心智圖</button>
     <button class="mode-tab" data-view="lookup">🧭 點選速查羅盤</button>
     <button class="mode-tab" data-view="tengods">🎭 十神圖像速背</button>
+    <button class="mode-tab" data-view="congwang">👑 特別格局・從旺格</button>
   </div>
 
   <div class="header-actions">
@@ -1055,6 +1564,244 @@
     <button class="tg-lightbox-close" id="btnLightboxClose">✕ 關閉放大（Esc）</button>
     <img id="tgLightboxImg" src="" alt="十神資訊圖表放大檢視" />
   </div>
+
+  <!-- ===== MODE 4: SPECIAL PATTERNS (CONGWANG) ===== -->
+  <section id="view-congwang" class="view">
+    <div class="cw-wrap">
+      <div class="cw-subtabs">
+        <div class="cw-subtab-group" role="tablist">
+          <button class="cw-subtab active" data-cwpanel="strong">👑 從旺格（一行得氣格）</button>
+          <button class="cw-subtab" data-cwpanel="weak">🌊 從弱格（棄命從格・擴充預留）</button>
+        </div>
+        <span class="cw-badge-source">📖 依課程講義 p40–p42、p67–p71 精修對齊</span>
+      </div>
+
+      <!-- SUB-PANEL A: 從旺格完整教學 -->
+      <div class="cw-panel active" id="cwPanel-strong">
+        <!-- 模組 1：總論五大通則 -->
+        <div class="cw-card cw-hero">
+          <div class="cw-sec-head">
+            <div class="cw-sec-title">📜 一、從旺格（又稱「一行得氣格」）定義與五大核心通則</div>
+            <span class="cw-sec-sub">講義 p67–p68・旺極宜順，不可違逆</span>
+          </div>
+          <p class="cw-hero-def">
+            <strong>定義：</strong>四柱八字中與日干之五行相同者甚多，滿盤氣勢專聚於單一五行，故又稱「<strong>一行得氣格</strong>」。
+            普通格局講求「抑強扶弱、追求中和」；當日主能量達極端強旺（百分法 90%–100%）時，進入特別格局，必須改採「<strong>順勢而為、強要更強</strong>」法則。
+          </p>
+          <div class="cw-motto">
+            🌟 課堂口訣：「極強專旺順其勢，滿盤印比莫犯旺。微弱從勢反成貴，逆其天性招奇禍。」——《滴天髓》：旺者不可剋，剋之必發禍。
+          </div>
+          <div class="cw-scale">
+            <div class="cw-scale-seg is-weak">
+              <strong>≤ 10% 極弱（從弱格）</strong>
+              棄命順從最強之財／官殺／食傷勢力
+            </div>
+            <div class="cw-scale-seg is-normal">
+              <strong>20%–80% 普通格局（正格扶抑）</strong>
+              身強喜官殺、財星、食傷（剋耗洩）；身弱喜印星、比劫（生扶）
+            </div>
+            <div class="cw-scale-seg is-strong">
+              <strong>90%–100% 極旺（從旺／專旺格）</strong>
+              取比劫為用神、印星食傷為喜神；最忌官殺犯旺破格！
+            </div>
+          </div>
+
+          <div class="cw-rules-grid">
+            <div class="cw-rule-card">
+              <div class="cw-rule-num">1️⃣ 旺神透干・絕忌官殺</div>
+              日干五行<strong>必須透出天干</strong>方為真格；命局中不可見官殺星，見官殺即破格。
+            </div>
+            <div class="cw-rule-card">
+              <div class="cw-rule-num">2️⃣ 財星破格與「假從」界線</div>
+              見財星亦破格；唯財星<strong>只透天干、地支不通根</strong>（不含支藏干微氣），或財星<strong>被合去／剋去</strong>，勉強視為「<strong>假從旺格</strong>」。
+            </div>
+            <div class="cw-rule-card">
+              <div class="cw-rule-num">3️⃣ 食傷洩秀・大富大貴</div>
+              真從旺格（無官殺、財星破格）若兼有<strong>食傷洩秀</strong>，將滔天旺氣轉為才華智慧，乃大富大貴之人。
+            </div>
+            <div class="cw-rule-card is-warn">
+              <div class="cw-rule-num">4️⃣ 通用用喜忌・大忌官殺運</div>
+              取<strong>比劫為用神</strong>、<strong>印星及食傷為喜神</strong>。最忌逢官殺運，逢之破格亡身敗財、刑剋六親及官非之災。
+            </div>
+            <div class="cw-rule-card is-warn">
+              <div class="cw-rule-num">5️⃣ 月支逢沖雙重警訊</div>
+              <strong>歲運沖月支</strong>：該年家庭、事業、身體必動盪不安。<br>
+              <strong>原局月支逢沖</strong>：反成一生破敗、六親無緣之低劣命格。
+            </div>
+          </div>
+
+          <details class="cw-details">
+            <summary>
+              <span>🔍 點此展開：講義 p40「從強格」vs.「從旺格」辨析 ＆ 犯旺流年應對心法</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text-muted);">含辛金從強格經典命例</span>
+            </summary>
+            <div class="cw-compare-grid">
+              <div class="cw-compare-box">
+                <strong>🏛️ 從強格（貴格・講義 p40）</strong>
+                <p style="margin:6px 0;">日主極旺（90%+），<strong>滿盤印綬與比劫並重</strong>，絕對不見官殺（見殺即非從強格）。喜印星、比劫；大忌官殺與財星（貪財壞印）。</p>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">📌 講義命例（民國 47 年農曆 8/21 丑時）：全盤四土四金、土金一氣</div>
+                <div id="cwCongQiangPillars"></div>
+              </div>
+              <div class="cw-compare-box">
+                <strong>⚡ 從旺格（一行得氣格）＆ 犯旺流年心法</strong>
+                <p style="margin:6px 0;"><strong>與從強格差異</strong>：從旺格是局中<strong>比劫太旺（比太多）</strong>、純同氣成勢，特別喜<strong>食傷洩秀</strong>（如高鐵洩洪道與發動機）。</p>
+                <p style="margin:6px 0;"><strong>⚠️ 衰神衝旺（小綿羊衝進獅子群）</strong>：實戰心法叮嚀——專旺／從強格逢微弱官殺流年，切忌硬碰硬對抗體制或衝動決策，最佳策略為「<strong>裝傻、低調、絕不正面對決</strong>」。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 模組 2：五行專旺五格深度詳解卡片牆 -->
+        <div class="cw-card">
+          <div class="cw-sec-head">
+            <div class="cw-sec-title">🎨 二、從旺格五大格局詳解（點選切換五行專旺格）</div>
+            <span class="cw-sec-sub">講義 p68–p71・含稼穡四季月調候切換與四柱命例</span>
+          </div>
+          <div class="cw-five-tabs" id="cwFiveTabs"></div>
+          <div class="cw-spotlight" id="cwSpotlight"></div>
+        </div>
+
+        <!-- 模組 3：喜用神／忌神互動流向圖 ＋ 總對照表 -->
+        <div class="cw-card">
+          <div class="cw-sec-head">
+            <div class="cw-sec-title">🔄 三、喜用神／忌神五行順逆流向圖 ＆ 五格總對照</div>
+            <span class="cw-sec-sub">點選下方表格任一列或上方五格，即時同步高亮五行順逆通道</span>
+          </div>
+          <div class="cw-flow-layout">
+            <div class="cw-flow-svg-box">
+              <div id="cwFlowSvg"></div>
+              <div id="cwFlowCaption" style="font-size:12.5px;text-align:center;color:var(--text-muted);margin-top:6px;line-height:1.5;"></div>
+            </div>
+            <div class="cw-table-wrap">
+              <table class="cw-table" id="cwMatrixTable">
+                <thead>
+                  <tr>
+                    <th>格局</th>
+                    <th>日干／月令</th>
+                    <th>用神・喜神</th>
+                    <th>貴氣關鍵字</th>
+                    <th>大忌與燥濕土注意</th>
+                  </tr>
+                </thead>
+                <tbody id="cwMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模組 4：互動試判器 ＋ 課堂隨堂測驗 -->
+        <div class="cw-tools-grid">
+          <div class="cw-card">
+            <div class="cw-sec-head">
+              <div class="cw-sec-title">🧪 四、真從／假從／破格互動試判器</div>
+              <span class="cw-sec-sub">依講義 p67–p71 條件即時檢驗</span>
+            </div>
+            <div class="cw-form-grid">
+              <div class="cw-field">
+                <label for="chkDay">1. 日干（定五行）</label>
+                <select id="chkDay">
+                  <option value="wood">甲／乙（木・曲直格）</option>
+                  <option value="fire">丙／丁（火・炎上格）</option>
+                  <option value="earth">戊／己（土・稼穡格）</option>
+                  <option value="metal">庚／辛（金・從革格）</option>
+                  <option value="water">壬／癸（水・潤下格）</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkMonth">2. 月令是否得旺令</label>
+                <select id="chkMonth"></select>
+              </div>
+              <div class="cw-field">
+                <label for="chkBranch">3. 地支同類局勢</label>
+                <select id="chkBranch">
+                  <option value="strong">三會局／三合局／四庫全或支多同類（≥2支）</option>
+                  <option value="weak">地支同類不足二支、未成局</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkStem">4. 旺神是否透出天干</label>
+                <select id="chkStem">
+                  <option value="yes">是，天干透出同類五行</option>
+                  <option value="no">否，天干未透旺神</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkClash">5. 原局月支是否逢沖</label>
+                <select id="chkClash">
+                  <option value="no">無沖（月令穩固）</option>
+                  <option value="yes">原局月支逢沖</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkOfficer">6. 官殺星（剋我者）狀況</label>
+                <select id="chkOfficer">
+                  <option value="none">全盤無官殺破格</option>
+                  <option value="stem_controlled">僅天干現一官殺，旁有食傷近剋（或潤下見二濕土）</option>
+                  <option value="branch">地支見官殺（或無制破格）</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkWealth">7. 財星（我剋者）狀況</label>
+                <select id="chkWealth">
+                  <option value="none">無財星破損</option>
+                  <option value="fake">只透天干不通根，或被比劫合去／剋去</option>
+                  <option value="root">地支通根且無合剋（或稼穡時支見財官）</option>
+                </select>
+              </div>
+              <div class="cw-field">
+                <label for="chkBonus">8. 貴氣／洩秀／調候條件</label>
+                <select id="chkBonus">
+                  <option value="yes">具備（如食傷洩秀／見亥／見寅／見金／見水申／丙丁暖局）</option>
+                  <option value="no">尚未具備（純比劫無洩秀或未調候）</option>
+                </select>
+              </div>
+            </div>
+            <div class="cw-checker-result" id="cwCheckerResult"></div>
+          </div>
+
+          <div class="cw-card">
+            <div class="cw-sec-head">
+              <div class="cw-sec-title">📝 五、講義重點隨堂測驗（8 題）</div>
+              <span class="cw-sec-sub" id="cwQuizScore">進度：1 / 8 ｜ 答對 0 題</span>
+            </div>
+            <div class="cw-quiz-box" id="cwQuizBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL B: 從弱格預留框架 -->
+      <div class="cw-panel" id="cwPanel-weak">
+        <div class="cw-card">
+          <div class="cw-sec-head">
+            <div class="cw-sec-title">🌊 從弱格（棄命從格・下一階段擴充預留）</div>
+            <span class="cw-sec-sub">銜接講義 p42–p43、p71 尾端</span>
+          </div>
+          <p style="font-size:13.8px;line-height:1.7;color:var(--text-muted);">
+            <strong>講義 p71 定義預覽：</strong>從弱格即是命局中全無生扶日主之印星與比劫星，除了日主之外，都是剋洩日主之食傷、財、官星。
+            因命局十神旺度不同，將可依講義規劃以下四大子格（待下一階段補齊互動模組與命例）：
+          </p>
+          <div class="cw-weak-grid">
+            <div class="cw-weak-card">
+              <strong>⚔️ 從殺格（從官殺格・貴格）</strong><br>
+              日主極弱無根、滿盤官殺、不見食傷及印比。講義命例：<code>庚申・乙酉・乙酉・庚辰</code>。
+            </div>
+            <div class="cw-weak-card">
+              <strong>💰 從財格（富格）</strong><br>
+              日主極弱無根、滿盤財星、不見比劫及印。喜食傷、財、官。講義命例：<code>壬子・壬子・戊申・癸亥</code>。
+            </div>
+            <div class="cw-weak-card">
+              <strong>🎨 從兒格（從食傷格）</strong><br>
+              滿盤食傷獨旺、日主無印比生扶，順從食傷生財之勢（我兒又生兒）。
+            </div>
+            <div class="cw-weak-card">
+              <strong>⚖️ 從勢格（富貴格）</strong><br>
+              日主極弱無根、滿盤財官食傷均強、不見印及比劫。喜食傷、財、官。講義命例：<code>丁巳・甲辰・癸卯・己未</code>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ===== PRINT-FRIENDLY CHEAT SHEET ===== -->
@@ -2348,11 +3095,655 @@ function buildPrintSheet() {
           ${TEN_GODS.map(g => `<li><strong>${g.id}（${g.persona}）</strong>：🌟喜(${g.proCond}) ${g.pro} ｜ ⚠️忌(${g.conCond}) ${g.con}</li>`).join('')}
         </ul>
       </div>
+      <div class="print-box" style="grid-column: 1 / -1;">
+        <h2>六、特別格局：從旺格（一行得氣格）五格速查與稼穡四季月調候表（對齊講義 p67–p71）</h2>
+        <div style="margin-bottom:4px;"><strong>總則</strong>：旺神須透干方真；見官殺即破格；財星透干不通根或被合剋為假從；真從見食傷洩秀大富大貴；原局月支逢沖反成一生破敗低劣格，歲運沖月支當年家庭事業身體動盪。</div>
+        <ul>
+          ${CONGWANG_PATTERNS.map(p => `<li><strong>${p.name}（${p.elName}獨旺）</strong>：${p.dayStems}日干、生於${p.monthsText}；<strong>用神</strong>${p.useGod}、<strong>喜神</strong>${p.joyGod}；<strong>忌</strong>${p.tabooShort}；<strong>貴氣關鍵</strong>：${p.nobleKey}</li>`).join('')}
+        </ul>
+        <div style="margin-top:4px;"><strong>稼穡四季月調候</strong>：辰月（最佳上格，行水火均佳，唯忌木）｜未月（炎夏燥土，須雙濕土辰丑或癸水，以金為用、喜濕土水運，忌火木）｜戌月（秋末燥土，須二濕土或壬癸水，以金為用、水為喜，忌火木）｜丑月（寒冬凍土，須火星或未戌燥土，以火為用、土為喜，忌水木）。</div>
+      </div>
     </div>
   `;
 }
 
+/* =========================================================
+   6. 特別格局：從旺格（一行得氣格）資料模型與互動模組
+   ========================================================= */
+const CW_CHAR_EL = {
+  '甲':'wood','乙':'wood','寅':'wood','卯':'wood',
+  '丙':'fire','丁':'fire','巳':'fire','午':'fire',
+  '戊':'earth','己':'earth','辰':'earth','戌':'earth','丑':'earth','未':'earth',
+  '庚':'metal','辛':'metal','申':'metal','酉':'metal',
+  '壬':'water','癸':'water','亥':'water','子':'water'
+};
+
+function cwSvgBadge(el, size = 34) {
+  const icons = {
+    wood: `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="var(--wood-bg)" stroke="var(--wood-fg)" stroke-width="2"/>
+      <path d="M20 31V15M20 22c-6-1-9-5-9-10 5 0 9 3 9 10zm0-3c6-1 9-5 9-10-5 0-9 3-9 10z" fill="none" stroke="var(--wood-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    fire: `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="var(--fire-bg)" stroke="var(--fire-fg)" stroke-width="2"/>
+      <path d="M20 9c4 5 8 9 8 14a8 8 0 1 1-16 0c0-3 1.5-6 3.5-8 .5 2.5 2 3.5 3.5 3.5-1-3.5-.5-7 1-9.5z" fill="none" stroke="var(--fire-fg)" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
+    earth: `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="var(--earth-bg)" stroke="var(--earth-fg)" stroke-width="2"/>
+      <path d="M8 28l7-11 5 7 4-6 8 10H8z" fill="none" stroke="var(--earth-fg)" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
+    metal: `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="var(--metal-bg)" stroke="var(--metal-fg)" stroke-width="2"/>
+      <polygon points="20,9 30,20 20,31 10,20" fill="none" stroke="var(--metal-fg)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="20" cy="20" r="3" fill="var(--metal-fg)"/>
+    </svg>`,
+    water: `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="var(--water-bg)" stroke="var(--water-fg)" stroke-width="2"/>
+      <path d="M20 9c5 7 8 11 8 15a8 8 0 1 1-16 0c0-4 3-8 8-15z" fill="none" stroke="var(--water-fg)" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`
+  };
+  return icons[el] || '';
+}
+
+function renderPillarsHtml(pillars) {
+  const labels = ['年柱', '月柱', '日柱(日主)', '時柱'];
+  return `<div class="cw-pillars">` + pillars.map((p, idx) => {
+    const stem = p.gz[0], branch = p.gz[1];
+    return `<div class="cw-pillar ${idx === 2 ? 'is-day' : ''}">
+      <div class="cw-pillar-lbl">${labels[idx]}</div>
+      <div class="cw-char el-${CW_CHAR_EL[stem]}">${stem}</div>
+      <div class="cw-char el-${CW_CHAR_EL[branch]}">${branch}</div>
+      <div class="cw-pillar-note">${p.note}</div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+const CONGWANG_PATTERNS = [
+  {
+    id: 'wood',
+    name: '曲直格',
+    alias: '木之五行獨旺・曲直仁壽格',
+    elName: '木',
+    dayStems: '甲、乙',
+    monthsText: '寅、卯、辰、亥月',
+    useGod: '木（比劫）',
+    joyGod: '水（印星）、火（食傷）',
+    tabooShort: '金（官殺破格）、土（財星破格）',
+    nobleKey: '命局中有「亥」字者，大富大貴',
+    soilNote: '見土財星破格；唯天干見財不通根或被木剋合，視為假從。',
+    conditions: [
+      '日干為<strong>甲、乙木</strong>，生於<strong>寅、卯、辰、亥月</strong>。',
+      '地支有<strong>三合木（亥卯未）</strong>、<strong>三會木（寅卯辰）</strong>或地支多木（<strong>地支至少有二個木星以上</strong>，否則未能入格），且<strong>天干透木</strong>。',
+      '四柱不見官殺（金星）及財星（土星）。'
+    ],
+    fakeRules: [
+      '<strong>地支見金星</strong>：直接視為破格，以正格論。',
+      '<strong>天干現一金星</strong>：若地支無金，且天干該金旁有<strong>火星剋制</strong>，勉強視為<strong>假從格</strong>。',
+      '<strong>見財星假從</strong>：若天干出現財星（地支不通根），或財星被木剋合者，亦視為<strong>假從格</strong>。'
+    ],
+    traits: '《尚書・洪範》「木曰曲直」，主仁慈正直、宅心仁厚、生命力強、具領導與開創力、福祿壽長。命局帶「亥」字（木長生印綬）乃大富大貴之曲直格。',
+    flowRoles: { gen: 'water', self: 'wood', leak: 'fire', kill: 'metal', wealth: 'earth' },
+    exampleTitle: '講義 p41 經典命例（木專旺）',
+    exampleDesc: '木生於辰月，地支寅卯辰三會東方木局，年支亥水生木，天干甲乙木林立，純不見庚辛申酉金剋伐。',
+    examplePillars: [
+      { gz: '乙亥', note: '比劫 / 印長生' },
+      { gz: '甲辰', note: '比劫 / 三會木' },
+      { gz: '乙卯', note: '日主 / 祿旺' },
+      { gz: '甲寅', note: '比劫 / 三會木' }
+    ]
+  },
+  {
+    id: 'fire',
+    name: '炎上格',
+    alias: '火之五行獨旺・火特強貴格',
+    elName: '火',
+    dayStems: '丙、丁',
+    monthsText: '巳、午、未、寅月',
+    useGod: '火（比劫）',
+    joyGod: '土（食傷，以濕土辰丑為佳）、寅木印星',
+    tabooShort: '水（官殺破格）；戌未燥土無護局之功',
+    nobleKey: '命局見「寅木」印星乃最佳大富大貴格',
+    soilNote: '極重燥濕土差異：喜「濕土（辰、丑）」洩火（逢水運能逢凶化吉）；戌、未燥土無此功能。',
+    conditions: [
+      '日干為<strong>丙、丁火</strong>，生於<strong>巳、午、未、寅月</strong>。',
+      '地支有<strong>三合火（寅午戌）</strong>、<strong>三會火（巳午未）</strong>或地支多火（<strong>至少有兩個火星以上</strong>），且<strong>火星透出天干</strong>。',
+      '命局中不見水星官殺星；<strong>稍見金星財星則不甚忌諱</strong>。'
+    ],
+    fakeRules: [
+      '<strong>見水星破格</strong>：遇水星官殺即破格，改以正格論命。',
+      '<strong>天干見水假從</strong>：若水星僅在天干，且旁有<strong>土星近剋</strong>者，勉強視為<strong>假從格</strong>。',
+      '<strong>富貴差異</strong>：命局有<strong>寅木印星</strong>者大富貴，不見寅木者富大貴小；見<strong>二濕土（辰丑）</strong>洩火氣，逢水運較能逢凶化吉。'
+    ],
+    traits: '《尚書・洪範》「火曰炎上」，主熱情奔放、光明磊落、重禮儀、感染力與爆發力極強，具功名騰達之象。',
+    flowRoles: { gen: 'wood', self: 'fire', leak: 'earth', kill: 'water', wealth: 'metal' },
+    exampleTitle: '講義 p42 經典命例（火專旺）',
+    exampleDesc: '丙火生於寅月印旺之地，地支寅午戌三合火局，天干透雙甲雙丙，純無水星破格。',
+    examplePillars: [
+      { gz: '甲戌', note: '偏印 / 火庫' },
+      { gz: '丙寅', note: '比肩 / 寅木印' },
+      { gz: '丙午', note: '日主 / 羊刃' },
+      { gz: '甲午', note: '偏印 / 帝旺' }
+    ]
+  },
+  {
+    id: 'earth',
+    name: '稼穡格',
+    alias: '土之五行獨旺・四季土調候格',
+    elName: '土',
+    dayStems: '戊、己',
+    monthsText: '辰、戌、丑、未月',
+    useGod: '總用神為土（依四月令改取金／火）',
+    joyGod: '依辰／未／戌／丑四月令各異（詳見下方切換器）',
+    tabooShort: '木運（四月令皆大忌破格）；燥月忌火、寒月忌水',
+    nobleKey: '命局有「金星」乃大富大貴長壽之人；辰月最佳',
+    soilNote: '四季土含氣截然不同：辰月濕潤最佳；未戌燥土須雙濕土(辰丑)或水調和；丑月寒凍須火或燥土調和。',
+    conditions: [
+      '日干為<strong>戊、己土</strong>，生於<strong>辰、戌、丑、未四季月</strong>。',
+      '地支<strong>四庫全</strong>或地支多土，且<strong>土星透干</strong>。',
+      '命局中沒有木星破格，也不見旺水星，尤其<strong>時支不可是官殺或財星</strong>。',
+      '<strong>命局中有金星者</strong>，乃大富大貴長壽之人。'
+    ],
+    fakeRules: [
+      '<strong>未月／戌月燥土</strong>：若不見雙濕土（辰丑）亦無壬癸水調和，非真格（未月逢水木運必災；戌月大都壽元不長、逢木運必大災）。',
+      '<strong>丑月寒土</strong>：天干須見火星調和（否則地支須見未戌燥土）才是真格；火星越旺越貴，不見火星富大貴小。'
+    ],
+    traits: '《尚書・洪範》「土爰稼穡」，主敦厚誠信、包容力強、穩重踏實、擅長累積資源與資產，壽元綿長。',
+    flowRoles: { gen: 'fire', self: 'earth', leak: 'metal', kill: 'wood', wealth: 'water' },
+    seasons: [
+      {
+        key: 'chen', label: '辰月（最佳上格）',
+        nature: '辰中含水氣，濕潤溫和，能滋生萬物，為稼穡格<strong>最佳之上格</strong>。',
+        cond: '原局已有水氣調潤；命局中若有<strong>水火二星</strong>者，乃大富大貴之人。',
+        useJoy: '用神：<strong>土</strong>｜行運：<strong>水運、火運均佳</strong>。',
+        taboo: '<strong>唯木運為忌</strong>（木剋土破格）。'
+      },
+      {
+        key: 'wei', label: '未月（炎夏燥土）',
+        nature: '生於炎夏，土太燥無法滋生萬物。',
+        cond: '命局須見<strong>雙濕土（辰丑）</strong>或天干有<strong>癸水</strong>調和才是真格；否則逢水運木運必見災厄。',
+        useJoy: '用神：<strong>金星</strong>｜喜：<strong>濕土（辰丑）</strong>｜行運喜：<strong>水運</strong>。',
+        taboo: '<strong>忌火運加土燥，尤忌木運破格</strong>（命局火星太旺者多大富小貴）。'
+      },
+      {
+        key: 'xu', label: '戌月（秋末燥土）',
+        nature: '戌月亦屬燥土，缺潤澤則萬物不生。',
+        cond: '地支須見<strong>二濕土</strong>或天干有<strong>壬癸水</strong>調和才是真格富貴之人；若無水星亦無濕土，大都壽元不長。',
+        useJoy: '用神：<strong>金星</strong>｜喜神：<strong>水星</strong>。',
+        taboo: '<strong>行運不喜火運，更怕木運破格</strong>（一逢木運必見大災厄）。'
+      },
+      {
+        key: 'chou', label: '丑月（寒冬凍土）',
+        nature: '丑月太寒冷、冰結土凍，萬物亦無法滋生。',
+        cond: '命局天干須見<strong>火星調和</strong>（否則地支也應見未戌燥土）才是真格；火星越旺越貴，不見火星富大貴小。',
+        useJoy: '用神：<strong>火星</strong>｜喜神：<strong>土星</strong>｜行運喜：<strong>火運、土運</strong>。',
+        taboo: '<strong>忌水運增寒，更忌木運破格</strong>。'
+      }
+    ],
+    exampleTitle: '標準教學命例（辰月稼穡上格・帶金洩秀）',
+    exampleDesc: '戊土生於辰月濕土上格，地支四庫全聚、天干透土與辛金洩秀，時支非財官，無木破格。',
+    examplePillars: [
+      { gz: '戊戌', note: '比肩 / 土庫' },
+      { gz: '丙辰', note: '偏印 / 濕土上格' },
+      { gz: '戊丑', note: '日主 / 濕土金庫' },
+      { gz: '辛未', note: '傷官吐秀 / 土庫' }
+    ]
+  },
+  {
+    id: 'metal',
+    name: '從革格',
+    alias: '金之五行獨旺・金特強貴格',
+    elName: '金',
+    dayStems: '庚、辛',
+    monthsText: '申、酉、丑月（講義 p41 含戌月）',
+    useGod: '水（食傷洩秀）',
+    joyGod: '金（比劫）',
+    tabooShort: '最忌火運破格；次忌未戌燥土運',
+    nobleKey: '見「水星洩秀」為上格；不見水見「申」字亦可貴',
+    soilNote: '忌「未戌燥土運」（脆金）；唯「辰丑濕土運」則無吉凶（能生金不脆金）。',
+    conditions: [
+      '<strong>申酉月成格</strong>：庚辛日干生於申酉月，地支有<strong>申酉戌三會金</strong>或地支多金，天干透金，無火破格、無財星（木）損破。',
+      '<strong>丑月成格</strong>：金日干生於丑月，地支見<strong>巳酉丑三合金</strong>，天干透金，無火破格亦無木破損。',
+      '局中見<strong>水星洩秀</strong>者，乃從革之上格，必大富大貴之人。'
+    ],
+    fakeRules: [
+      '<strong>一見火星即破格</strong>：四柱一見火星便破格，直接改以普通格局論。',
+      '<strong>見申補貴</strong>：命局若不見水星，<strong>若有「申」字亦可</strong>，因申乃水之長生、含水氣豐，故見申亦可貴。'
+    ],
+    traits: '《尚書・洪範》「金曰從革」，主剛毅果決、重義氣、原則性強、威嚴具改革魄力與軍政領導之氣。',
+    flowRoles: { gen: 'earth', self: 'metal', leak: 'water', kill: 'fire', wealth: 'wood' },
+    exampleTitle: '講義 p41 經典命例（金專旺）',
+    exampleDesc: '庚金生於申月、日坐申祿、年酉時戌成西方金勢，雙申含水氣長生，天干戊土生金、純無火星破格。',
+    examplePillars: [
+      { gz: '乙酉', note: '財合庚 / 羊刃' },
+      { gz: '庚申', note: '比肩 / 申含水氣' },
+      { gz: '庚申', note: '日主 / 建祿' },
+      { gz: '戊戌', note: '偏印 / 三會金' }
+    ]
+  },
+  {
+    id: 'water',
+    name: '潤下格',
+    alias: '水之五行獨旺・水特強貴格',
+    elName: '水',
+    dayStems: '壬、癸',
+    monthsText: '亥、子、申、辰月',
+    useGod: '木（食傷洩秀）',
+    joyGod: '金（印星）、水（比劫）（原局喜丙丁火暖局）',
+    tabooShort: '最忌戊戌未乾土運；較不忌辰丑濕土運',
+    nobleKey: '柱有「寅木」＋天干「丙丁火」暖局為上格',
+    soilNote: '最忌「戊戌未乾土」（築堤擋水破格）；若地支見二濕土但月令為水，勉強列假從潤下格。',
+    conditions: [
+      '日干為<strong>壬、癸水</strong>，生於<strong>亥、子月</strong>（地支亥子丑三會水），或生於<strong>申、辰月</strong>（地支申子辰三合水），或地支多水，且<strong>天干透水星</strong>。',
+      '命局中沒有<strong>乾土</strong>來破格，也沒有強火來破損。',
+      '若又有<strong>寅木在柱</strong>、又有<strong>火星在干暖局</strong>，乃潤下格之上格。'
+    ],
+    fakeRules: [
+      '<strong>假從潤下格</strong>：最忌土星（尤忌乾土）；唯若<strong>地支見二濕土但月令是水星</strong>，勉強列入假從潤下格。',
+      '<strong>只富不貴 vs. 下格</strong>：寒水須丙丁火暖局，無丙丁得地支<strong>寅木</strong>（火長生）亦可；丙丁寅皆無則太寒<strong>只富不貴</strong>；若無寅無火則應有甲乙卯木，若<strong>只有金水不見木火則為下格</strong>。'
+    ],
+    traits: '《尚書・洪範》「水曰潤下」，主聰明機智、足智多謀、變通力強、善於溝通與資源流動。',
+    flowRoles: { gen: 'metal', self: 'water', leak: 'wood', kill: 'earth', wealth: 'fire' },
+    exampleTitle: '標準教學命例（潤下上格・寅木丙火暖局）',
+    exampleDesc: '壬水生於子月，地支申子辰會合水勢、天干透壬癸水，時柱丙寅暖局吐秀，成潤下之上格。',
+    examplePillars: [
+      { gz: '壬申', note: '比肩 / 水長生' },
+      { gz: '壬子', note: '比肩 / 帝旺' },
+      { gz: '壬辰', note: '日主 / 三合水' },
+      { gz: '丙寅', note: '暖局火 / 寅木上格' }
+    ]
+  }
+];
+
+const CW_QUIZ = [
+  {
+    q: '依講義 p67–p68，若命局已成從旺格，卻見「原局月支逢沖」，命運層次會如何變化？',
+    opts: ['無傷大雅，仍為大富大貴', '反成一生破敗、六親無緣之低劣命格', '改以假從格論，行食傷運即發', '只需天干透印星即可完全化解'],
+    ans: 1,
+    exp: '講義 p68 明載：「命局若已成從旺格，但卻見月支逢沖時，則反一生破敗、六親無緣之低劣命格。」若為歲運沖月支，則該年家庭、事業、身體動盪不安。'
+  },
+  {
+    q: '從旺格見到財星通常視為破格，下列何種情況可勉強視為「假從旺格」？',
+    opts: ['財星在地支有強根且透干', '財星只出現在天干、地支不通根（或被合去／剋去）', '月支本身就是財星', '時支為財星且無合剋'],
+    ans: 1,
+    exp: '講義 p67：財星只出現在天干、地支不見財星通根（不包括支藏干微氣），或財星被合去／被剋去者，勉強視為假從旺格。'
+  },
+  {
+    q: '炎上格（火獨旺）喜土洩秀，講義 p69 特別強調應以哪種土為佳？原因為何？',
+    opts: ['戌、未燥土，因能助火勢更旺', '辰、丑濕土，因見二濕土洩火氣，逢水運較能逢凶化吉', '任何土皆相同，無燥濕之別', '嚴禁見任何土星，否則洩氣破格'],
+    ans: 1,
+    exp: '講義 p69：「炎上格喜土，但以濕土（辰丑）為佳。命局中若見二濕土來洩火氣，則逢水運時，較能逢凶化吉。戌與未則無此功能。」'
+  },
+  {
+    q: '曲直格（木獨旺）在講義 p68 中，除了地支至少須有二木以上，命局中見哪一個字乃「大富大貴之曲直格」？',
+    opts: ['申字', '戌字', '亥字', '丑字'],
+    ans: 2,
+    exp: '講義 p68：「四柱不見官殺（金星）及財星（土星）。命局中有亥字者，乃大富大貴之曲直格。」（亥為木之長生印綬）。'
+  },
+  {
+    q: '稼穡格（土獨旺）四季月令喜忌不同，請問哪一個月令因「含有水氣」被講義評為「最佳之上格」，且行水運、火運均佳？',
+    opts: ['辰月', '未月', '戌月', '丑月'],
+    ans: 0,
+    exp: '講義 p69：「辰月之稼穡格，因辰中含有水氣，故為最佳之上格，行水運火運均佳，命局中若有水火二星者乃大富大貴之人。唯木運為忌。」'
+  },
+  {
+    q: '丑月（寒冬凍土）之稼穡格，依講義 p70 應以何者為「用神」，最忌什麼運？',
+    opts: ['以金為用神，忌火運與木運', '以火星為用神、土星為喜神，忌水運增寒與木運破格', '以水為用神，喜金水運', '以木為用神，疏土成貴'],
+    ans: 1,
+    exp: '講義 p70：丑月太寒冷冰結土凍，須火星調和，故「以火星為用神，以土星為喜神，行運喜火土，忌水運增寒，更忌木運破格。」'
+  },
+  {
+    q: '從革格（金獨旺）依講義 p70–p71 明訂以「水星為用神、金星為喜神」，下列何者敘述正確？',
+    opts: ['最喜未戌燥土運生金', '不見水星時，若命局有「申」字亦可貴；忌火運與未戌燥土運，辰丑濕土運無吉凶', '只要見天干一火星被水剋即可成真從革格', '行木運財星最發富'],
+    ans: 1,
+    exp: '講義 p70–p71：從革格四柱一見火星便破格；最忌火運，次忌未戌燥土運，辰丑濕土無吉凶；若不見水星，見「申」字（水長生、含水氣豐）亦可貴。'
+  },
+  {
+    q: '潤下格（水獨旺）若命局中「丙、丁、寅皆無」，或「只有金水不見木火」，依講義 p71 會如何論斷？',
+    opts: ['丙丁寅皆無為大貴格', '丙丁寅皆無太寒冷大都「只富不貴」；只有金水不見木火為「下格」', '只有金水最純粹，為潤下最上格', '直接轉成從強格大貴'],
+    ans: 1,
+    exp: '講義 p71：潤下格太寒冷，須丙丁火暖局（無丙丁得寅木亦可）；丙丁寅皆無大都只富不貴；若只有金水不見木火，則為潤下格之下格。'
+  }
+];
+
+let cwActiveId = 'wood';
+let cwJiaseSeason = 'chen';
+let cwQuizIdx = 0;
+let cwQuizAnswered = {};
+
+function renderCongQiangExample() {
+  const el = document.getElementById('cwCongQiangPillars');
+  if (!el) return;
+  el.innerHTML = renderPillarsHtml([
+    { gz: '戊戌', note: '正印 / 燥土印' },
+    { gz: '辛酉', note: '比肩 / 建祿' },
+    { gz: '辛丑', note: '日主 / 濕土印' },
+    { gz: '己丑', note: '偏印 / 濕土印' }
+  ]);
+}
+
+function renderCwFiveTabs() {
+  const wrap = document.getElementById('cwFiveTabs');
+  wrap.innerHTML = CONGWANG_PATTERNS.map(p => `
+    <button class="cw-pat-btn ${p.id === cwActiveId ? 'active' : ''}" data-el="${p.id}" data-pat="${p.id}">
+      ${cwSvgBadge(p.id, 38)}
+      <span class="cw-pat-name">${p.name}</span>
+      <span class="cw-pat-meta">${p.elName}獨旺・${p.dayStems}日</span>
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.cw-pat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cwActiveId = btn.dataset.pat;
+      renderCwFiveTabs();
+      renderCwSpotlight();
+      renderCwFlowAndMatrix();
+    });
+  });
+}
+
+function renderCwSpotlight() {
+  const p = CONGWANG_PATTERNS.find(x => x.id === cwActiveId);
+  const seasonHtml = p.seasons ? (() => {
+    const cur = p.seasons.find(s => s.key === cwJiaseSeason) || p.seasons[0];
+    return `
+      <div class="cw-season-box">
+        <div style="font-weight:800;font-size:14px;color:var(--earth-fg);">🍂 稼穡格專屬：四季月令（辰／未／戌／丑）差異調候切換器（講義 p69–p70）</div>
+        <div class="cw-season-tabs">
+          ${p.seasons.map(s => `<button class="cw-season-btn ${s.key === cur.key ? 'active' : ''}" data-skey="${s.key}">${s.label}</button>`).join('')}
+        </div>
+        <div class="cw-season-detail">
+          <div class="cw-season-cell"><strong>季節土性：</strong><br>${cur.nature}</div>
+          <div class="cw-season-cell"><strong>真格調候條件：</strong><br>${cur.cond}</div>
+          <div class="cw-season-cell"><strong>用神與喜神：</strong><br>${cur.useJoy}</div>
+          <div class="cw-season-cell"><strong>忌運與警訊：</strong><br>${cur.taboo}</div>
+        </div>
+      </div>
+    `;
+  })() : '';
+
+  const mount = document.getElementById('cwSpotlight');
+  mount.innerHTML = `
+    <div class="cw-spot-top">
+      <div class="cw-spot-title-wrap">
+        ${cwSvgBadge(p.id, 46)}
+        <div>
+          <div class="cw-spot-title">${p.name} <span style="font-size:14px;font-weight:600;color:var(--text-muted);">（${p.alias}）</span></div>
+          <div class="cw-spot-sub">日干：${p.dayStems} ｜ 月令：${p.monthsText}</div>
+        </div>
+      </div>
+      <div class="cw-spot-pills">
+        <span class="cw-pill use">🎯 用神：${p.useGod}</span>
+        <span class="cw-pill good">✨ 喜神：${p.joyGod}</span>
+        <span class="cw-pill bad">🚫 忌：${p.tabooShort}</span>
+      </div>
+    </div>
+
+    <div class="cw-spot-grid">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cw-info-box">
+          <h4>✅ 成格條件與門檻</h4>
+          <ul>${p.conditions.map(c => `<li>${c}</li>`).join('')}</ul>
+        </div>
+        <div class="cw-info-box">
+          <h4>⚖️ 真／假從界線與破格判準</h4>
+          <ul>${p.fakeRules.map(r => `<li>${r}</li>`).join('')}</ul>
+        </div>
+        <div class="cw-info-box">
+          <h4>💎 性格特質、貴氣關鍵與燥濕土提醒</h4>
+          <p style="margin-bottom:6px;">${p.traits}</p>
+          <div style="margin-bottom:4px;"><span class="cw-pill gold">🏆 貴氣關鍵：${p.nobleKey}</span></div>
+          <p style="font-size:12.6px;color:var(--text-muted);margin-top:6px;"><strong>燥濕土／細節備註：</strong>${p.soilNote}</p>
+        </div>
+      </div>
+
+      <div class="cw-info-box">
+        <h4>🎴 ${p.exampleTitle}</h4>
+        ${renderPillarsHtml(p.examplePillars)}
+        <p style="font-size:12.8px;color:var(--text-muted);margin-top:6px;">${p.exampleDesc}</p>
+      </div>
+    </div>
+    ${seasonHtml}
+  `;
+
+  mount.querySelectorAll('.cw-season-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cwJiaseSeason = btn.dataset.skey;
+      renderCwSpotlight();
+    });
+  });
+}
+
+function renderCwFlowAndMatrix() {
+  const p = CONGWANG_PATTERNS.find(x => x.id === cwActiveId);
+  const r = p.flowRoles;
+  const nodes = [
+    { id: 'wood',  label: '木', x: 140, y: 36 },
+    { id: 'fire',  label: '火', x: 236, y: 106 },
+    { id: 'earth', label: '土', x: 200, y: 218 },
+    { id: 'metal', label: '金', x: 80,  y: 218 },
+    { id: 'water', label: '水', x: 44,  y: 106 }
+  ];
+  const pos = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const roleMeta = {
+    [r.gen]:    { tag: '印星(生)', fill: 'var(--wood-bg)', stroke: 'var(--wood-fg)', text: 'var(--wood-fg)' },
+    [r.self]:   { tag: '日主比劫', fill: 'var(--water-bg)', stroke: 'var(--water-fg)', text: 'var(--water-fg)' },
+    [r.leak]:   { tag: '食傷(洩)', fill: 'var(--wood-bg)', stroke: 'var(--wood-fg)', text: 'var(--wood-fg)' },
+    [r.kill]:   { tag: '官殺(大忌)', fill: 'var(--fire-bg)', stroke: 'var(--fire-fg)', text: 'var(--fire-fg)' },
+    [r.wealth]: { tag: '財星(次忌)', fill: 'var(--earth-bg)', stroke: 'var(--earth-fg)', text: 'var(--earth-fg)' }
+  };
+
+  function arrowLine(fromId, toId, color, dash = '') {
+    const a = pos[fromId], b = pos[toId];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.hypot(dx, dy);
+    const sx = a.x + (dx / len) * 28, sy = a.y + (dy / len) * 28;
+    const ex = b.x - (dx / len) * 30, ey = b.y - (dy / len) * 30;
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${color}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ''} marker-end="url(#cwArr-${color === 'var(--fire-fg)' ? 'red' : 'green'})"/>`;
+  }
+
+  document.getElementById('cwFlowSvg').innerHTML = `
+    <svg viewBox="0 0 280 264" width="270" height="254" aria-label="從旺格五行順逆流向圖">
+      <defs>
+        <marker id="cwArr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1L10 5L0 9z" fill="var(--wood-fg)"/>
+        </marker>
+        <marker id="cwArr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1L10 5L0 9z" fill="var(--fire-fg)"/>
+        </marker>
+      </defs>
+      ${arrowLine(r.gen, r.self, 'var(--wood-fg)')}
+      ${arrowLine(r.self, r.leak, 'var(--wood-fg)')}
+      ${arrowLine(r.kill, r.self, 'var(--fire-fg)', '5,4')}
+      ${nodes.map(n => {
+        const m = roleMeta[n.id];
+        return `
+          <g>
+            <circle cx="${n.x}" cy="${n.y}" r="25" fill="${m.fill}" stroke="${m.stroke}" stroke-width="${n.id === r.self ? 3.2 : 2}"/>
+            <text x="${n.x}" y="${n.y - 1}" text-anchor="middle" font-size="16" font-weight="800" fill="${m.text}">${n.label}</text>
+            <text x="${n.x}" y="${n.y + 13}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${m.text}">${m.tag}</text>
+          </g>
+        `;
+      }).join('')}
+    </svg>
+  `;
+  document.getElementById('cwFlowCaption').innerHTML =
+    `<strong>${p.name}順勢通道：</strong>${pos[r.gen].label}(印) → <strong>${pos[r.self].label}(日主)</strong> → ${pos[r.leak].label}(食傷)<br>` +
+    `<span style="color:var(--fire-fg);font-weight:700;">紅虛線犯旺大忌：${pos[r.kill].label}(官殺)</span> ｜ 財星次忌：${pos[r.wealth].label}`;
+
+  const tbody = document.getElementById('cwMatrixBody');
+  tbody.innerHTML = CONGWANG_PATTERNS.map(item => `
+    <tr class="${item.id === cwActiveId ? 'is-selected' : ''}" data-pat="${item.id}" style="cursor:pointer;">
+      <td><strong>${item.name}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${item.elName}獨旺</span></td>
+      <td>${item.dayStems}<br><span style="font-size:11.5px;color:var(--text-muted);">${item.monthsText}</span></td>
+      <td><strong>用：</strong>${item.useGod}<br><strong>喜：</strong>${item.joyGod}</td>
+      <td>${item.nobleKey}</td>
+      <td>${item.tabooShort}<br><span style="font-size:11.5px;color:var(--text-muted);">${item.soilNote}</span></td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      cwActiveId = tr.dataset.pat;
+      renderCwFiveTabs();
+      renderCwSpotlight();
+      renderCwFlowAndMatrix();
+    });
+  });
+}
+
+const CW_MONTH_OPTIONS = {
+  wood:  [{ v: 'ok', t: '得令：寅、卯、辰、亥月' }, { v: 'no', t: '非木旺月令' }],
+  fire:  [{ v: 'ok', t: '得令：巳、午、未、寅月' }, { v: 'no', t: '非火旺月令' }],
+  earth: [
+    { v: 'chen', t: '辰月（濕土・最佳上格）' },
+    { v: 'wei',  t: '未月（炎夏燥土・須雙濕土或癸水）' },
+    { v: 'xu',   t: '戌月（秋末燥土・須二濕土或壬癸水）' },
+    { v: 'chou', t: '丑月（寒冬凍土・須火星或未戌燥土）' },
+    { v: 'no',   t: '非辰戌丑未四季月' }
+  ],
+  metal: [{ v: 'ok', t: '得令：申、酉、丑月（或戌月）' }, { v: 'no', t: '非金旺月令' }],
+  water: [{ v: 'ok', t: '得令：亥、子、申、辰月' }, { v: 'no', t: '非水旺月令' }]
+};
+
+function syncCheckerMonths() {
+  const day = document.getElementById('chkDay').value;
+  const sel = document.getElementById('chkMonth');
+  sel.innerHTML = CW_MONTH_OPTIONS[day].map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+}
+
+function runCwChecker() {
+  const day = document.getElementById('chkDay').value;
+  const month = document.getElementById('chkMonth').value;
+  const branch = document.getElementById('chkBranch').value;
+  const stem = document.getElementById('chkStem').value;
+  const clash = document.getElementById('chkClash').value;
+  const officer = document.getElementById('chkOfficer').value;
+  const wealth = document.getElementById('chkWealth').value;
+  const bonus = document.getElementById('chkBonus').value;
+  const pat = CONGWANG_PATTERNS.find(x => x.id === day);
+  const box = document.getElementById('cwCheckerResult');
+
+  if (month === 'no' || branch === 'weak') {
+    box.className = 'cw-checker-result res-broken';
+    box.innerHTML = `<div class="cw-res-title">❌ 未能入${pat.name}（以普通格局論命）</div>
+      未生於當旺月令或地支同類不足二支、未成三合／三會之勢，不具從旺格基本門檻，應回到正格扶抑法論斷。`;
+    return;
+  }
+  if (clash === 'yes') {
+    box.className = 'cw-checker-result res-broken';
+    box.innerHTML = `<div class="cw-res-title">⚠️ 原局月支逢沖——低劣破敗命格（講義 p68）</div>
+      雖具${pat.name}架構，但原局月支逢沖，講義明載：「反一生破敗、六親無緣之低劣命格」。`;
+    return;
+  }
+  if (officer === 'branch' || (day === 'metal' && officer !== 'none')) {
+    box.className = 'cw-checker-result res-broken';
+    box.innerHTML = `<div class="cw-res-title">❌ 官殺破格（非${pat.name}，改以正格論）</div>
+      ${day === 'metal' ? '從革格四柱一見火星便破格，以普通格局論。' : '地支見官殺星（或無制破格），犯旺破局，不可取為從旺格。'}`;
+    return;
+  }
+  if (wealth === 'root') {
+    box.className = 'cw-checker-result res-broken';
+    box.innerHTML = `<div class="cw-res-title">❌ 財星通根破格（非真從旺格）</div>
+      四柱財星在地支通根且無合剋（或稼穡時支見財官），破壞專旺純氣，依講義 p67 視為破格。`;
+    return;
+  }
+
+  let isFake = (stem === 'no' || officer === 'stem_controlled' || wealth === 'fake');
+  let earthExtra = '';
+  if (day === 'earth') {
+    const sObj = pat.seasons.find(s => s.key === month);
+    if (sObj) {
+      earthExtra = `<br><strong>📌 ${sObj.label}專屬判讀：</strong>${sObj.useJoy}｜${sObj.taboo}`;
+      if (month !== 'chen' && bonus === 'no') {
+        box.className = 'cw-checker-result res-broken';
+        box.innerHTML = `<div class="cw-res-title">⚠️ ${sObj.label}缺乏調候——非真格！</div>
+          ${sObj.cond}${earthExtra}`;
+        return;
+      }
+    }
+  }
+
+  if (isFake) {
+    box.className = 'cw-checker-result res-fake';
+    box.innerHTML = `<div class="cw-res-title">🟡 判定結果：假從${pat.name}</div>
+      <strong>原因：</strong>${stem === 'no' ? '旺神未透出天干；' : ''}${officer === 'stem_controlled' ? '天干見微官殺有食傷近剋（或潤下見二濕土）；' : ''}${wealth === 'fake' ? '天干財星無根或被合剋；' : ''}
+      勉強列入假從旺格。<br><strong>用神／喜神：</strong>用${pat.useGod}、喜${pat.joyGod}；<strong>大忌：</strong>${pat.tabooShort}${earthExtra}`;
+  } else {
+    box.className = 'cw-checker-result res-true';
+    const grade = bonus === 'yes' ? '大富大貴上格' : (day === 'water' ? '只富不貴／偏寒' : '純正真格');
+    box.innerHTML = `<div class="cw-res-title">✅ 判定結果：真・${pat.name}（${grade}）</div>
+      旺神透干、地支成勢、純不見官殺與財星通根破格！<br>
+      <strong>用神：</strong>${pat.useGod} ｜ <strong>喜神：</strong>${pat.joyGod} ｜ <strong>忌運：</strong>${pat.tabooShort}<br>
+      <strong>貴氣關鍵：</strong>${pat.nobleKey}${earthExtra}`;
+  }
+}
+
+function renderCwQuiz() {
+  const q = CW_QUIZ[cwQuizIdx];
+  const picked = cwQuizAnswered[cwQuizIdx];
+  const correctCnt = Object.entries(cwQuizAnswered).filter(([i, v]) => v === CW_QUIZ[i].ans).length;
+  document.getElementById('cwQuizScore').textContent = `進度：${cwQuizIdx + 1} / ${CW_QUIZ.length} ｜ 答對 ${correctCnt} 題`;
+
+  const box = document.getElementById('cwQuizBox');
+  box.innerHTML = `
+    <div class="cw-quiz-q">Q${cwQuizIdx + 1}. ${q.q}</div>
+    <div class="cw-quiz-opts">
+      ${q.opts.map((opt, idx) => {
+        let cls = '';
+        if (picked !== undefined) {
+          if (idx === q.ans) cls = 'is-correct';
+          else if (idx === picked) cls = 'is-wrong';
+        }
+        return `<button class="cw-quiz-opt ${cls}" data-opt="${idx}" ${picked !== undefined ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join('')}
+    </div>
+    ${picked !== undefined ? `<div class="cw-quiz-exp"><strong>${picked === q.ans ? '✅ 答對！' : '❌ 答錯了！'}</strong> ${q.exp}</div>` : ''}
+    <div class="cw-quiz-foot">
+      <button class="btn" id="btnCwQuizPrev" ${cwQuizIdx === 0 ? 'disabled' : ''}>⬅ 上一題</button>
+      <button class="btn" id="btnCwQuizReset">🔄 重新測驗</button>
+      <button class="btn" id="btnCwQuizNext" ${cwQuizIdx === CW_QUIZ.length - 1 ? 'disabled' : ''}>下一題 ➡</button>
+    </div>
+  `;
+
+  box.querySelectorAll('.cw-quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cwQuizAnswered[cwQuizIdx] = Number(btn.dataset.opt);
+      renderCwQuiz();
+    });
+  });
+  document.getElementById('btnCwQuizPrev').addEventListener('click', () => {
+    if (cwQuizIdx > 0) { cwQuizIdx--; renderCwQuiz(); }
+  });
+  document.getElementById('btnCwQuizNext').addEventListener('click', () => {
+    if (cwQuizIdx < CW_QUIZ.length - 1) { cwQuizIdx++; renderCwQuiz(); }
+  });
+  document.getElementById('btnCwQuizReset').addEventListener('click', () => {
+    cwQuizIdx = 0; cwQuizAnswered = {}; renderCwQuiz();
+  });
+}
+
+function initCongWang() {
+  document.querySelectorAll('.cw-subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cw-subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.cw-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('cwPanel-' + btn.dataset.cwpanel).classList.add('active');
+    });
+  });
+  renderCongQiangExample();
+  renderCwFiveTabs();
+  renderCwSpotlight();
+  renderCwFlowAndMatrix();
+  syncCheckerMonths();
+  runCwChecker();
+  document.getElementById('chkDay').addEventListener('change', () => { syncCheckerMonths(); runCwChecker(); });
+  ['chkMonth','chkBranch','chkStem','chkClash','chkOfficer','chkWealth','chkBonus'].forEach(id => {
+    document.getElementById(id).addEventListener('change', runCwChecker);
+  });
+  renderCwQuiz();
+}
+
 // 初始啟動
+initCongWang();
 buildPrintSheet();
 renderMindMap(true);
 selectChar('branch', '子');
