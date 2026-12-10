@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>天干地支「生・剋・沖・合・害」互動心智圖</title>
+<title>八字教學交流</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c2d12'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Cpath d='M32 10 A22 22 0 0 1 32 54 A11 11 0 0 1 32 32 A11 11 0 0 0 32 10 Z' fill='%231c1917'/%3E%3Ccircle cx='32' cy='21' r='3.5' fill='%231c1917'/%3E%3Ccircle cx='32' cy='43' r='3.5' fill='%23fef3c7'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #f7f4ee;
@@ -95,13 +96,12 @@
     gap: 10px;
   }
   .brand-icon {
-    width: 34px; height: 34px;
+    width: 40px; height: 40px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #b45309, #991b1b);
-    color: #fff;
+    background: linear-gradient(135deg, #7c2d12, #b45309);
     display: grid; place-items: center;
-    font-weight: 800; font-size: 16px;
     flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(124, 45, 18, 0.28);
   }
   .brand h1 {
     font-size: 17px;
@@ -911,10 +911,33 @@
 
 <header>
   <div class="brand">
-    <div class="brand-icon">易</div>
+    <div class="brand-icon" aria-label="太極八卦圖示">
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <polygon points="32,3 52.5,11.5 61,32 52.5,52.5 32,61 11.5,52.5 3,32 11.5,11.5" fill="none" stroke="#fde68a" stroke-width="1.8" opacity="0.9"/>
+        <!-- 八卦八方卦線 -->
+        <g stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round">
+          <!-- 上 離 -->
+          <line x1="27" y1="8" x2="37" y2="8"/><line x1="27" y1="10.8" x2="30.8" y2="10.8"/><line x1="33.2" y1="10.8" x2="37" y2="10.8"/><line x1="27" y1="13.6" x2="37" y2="13.6"/>
+          <!-- 下 坎 -->
+          <line x1="27" y1="50.4" x2="30.8" y2="50.4"/><line x1="33.2" y1="50.4" x2="37" y2="50.4"/><line x1="27" y1="53.2" x2="37" y2="53.2"/><line x1="27" y1="56" x2="30.8" y2="56"/><line x1="33.2" y1="56" x2="37" y2="56"/>
+          <!-- 左 震 -->
+          <line x1="8" y1="27" x2="8" y2="30.8"/><line x1="8" y1="33.2" x2="8" y2="37"/><line x1="10.8" y1="27" x2="10.8" y2="30.8"/><line x1="10.8" y1="33.2" x2="10.8" y2="37"/><line x1="13.6" y1="27" x2="13.6" y2="37"/>
+          <!-- 右 兌 -->
+          <line x1="50.4" y1="27" x2="50.4" y2="37"/><line x1="53.2" y1="27" x2="53.2" y2="37"/><line x1="56" y1="27" x2="56" y2="30.8"/><line x1="56" y1="33.2" x2="56" y2="37"/>
+          <!-- 四隅短線 -->
+          <g transform="rotate(45 32 32)"><line x1="27" y1="9" x2="37" y2="9"/><line x1="27" y1="12" x2="37" y2="12"/><line x1="27" y1="52" x2="37" y2="52"/><line x1="27" y1="55" x2="37" y2="55"/></g>
+          <g transform="rotate(-45 32 32)"><line x1="27" y1="9" x2="37" y2="9"/><line x1="27" y1="12" x2="37" y2="12"/><line x1="27" y1="52" x2="37" y2="52"/><line x1="27" y1="55" x2="37" y2="55"/></g>
+        </g>
+        <!-- 中央太極 -->
+        <circle cx="32" cy="32" r="14.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+        <path d="M32 17.5 A14.5 14.5 0 0 1 32 46.5 A7.25 7.25 0 0 1 32 32 A7.25 7.25 0 0 0 32 17.5 Z" fill="#1c1917"/>
+        <circle cx="32" cy="24.75" r="2.4" fill="#1c1917"/>
+        <circle cx="32" cy="39.25" r="2.4" fill="#fef3c7"/>
+      </svg>
+    </div>
     <div>
-      <h1>天干地支「生・剋・沖・合・害」互動心智圖</h1>
-      <small>五行統一色碼・白話記憶口訣・點擊干支即時速查</small>
+      <h1>八字教學交流</h1>
+      <small>天干地支生剋沖合害・十神圖像速背・點擊即時速查</small>
     </div>
   </div>
 
