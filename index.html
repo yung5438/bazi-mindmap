@@ -1658,9 +1658,9 @@
                   <tr>
                     <th>格局</th>
                     <th>日干／月令</th>
-                    <th>用神・喜神</th>
+                    <th>用神・喜神・忌神</th>
                     <th>貴氣關鍵字</th>
-                    <th>大忌與燥濕土注意</th>
+                    <th>燥濕土與破格細節</th>
                   </tr>
                 </thead>
                 <tbody id="cwMatrixBody"></tbody>
@@ -3213,7 +3213,7 @@ const CONGWANG_PATTERNS = [
     dayStems: '戊、己',
     monthsText: '辰、戌、丑、未月',
     useGod: '總用神為土（依四月令改取金／火）',
-    joyGod: '依辰／未／戌／丑四月令各異（詳見下方切換器）',
+    joyGod: '依辰／未／戌／丑四月令各異（點選本格看上方切換器）',
     tabooShort: '木運（四月令皆大忌破格）；燥月忌火、寒月忌水',
     nobleKey: '命局有「金星」乃大富大貴長壽之人；辰月最佳',
     soilNote: '四季土含氣截然不同：辰月濕潤最佳；未戌燥土須雙濕土(辰丑)或水調和；丑月寒凍須火或燥土調和。',
@@ -3543,9 +3543,9 @@ function renderCwFlowAndMatrix() {
     <tr class="${item.id === cwActiveId ? 'is-selected' : ''}" data-pat="${item.id}" style="cursor:pointer;">
       <td><strong>${item.name}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${item.elName}獨旺</span></td>
       <td>${item.dayStems}<br><span style="font-size:11.5px;color:var(--text-muted);">${item.monthsText}</span></td>
-      <td><strong>用：</strong>${item.useGod}<br><strong>喜：</strong>${item.joyGod}</td>
+      <td><strong>用：</strong>${item.useGod}<br><strong>喜：</strong>${item.joyGod}<br><span style="color:var(--fire-fg);"><strong>忌：</strong>${item.tabooShort}</span></td>
       <td>${item.nobleKey}</td>
-      <td>${item.tabooShort}<br><span style="font-size:11.5px;color:var(--text-muted);">${item.soilNote}</span></td>
+      <td><span style="font-size:12px;color:var(--text-muted);">${item.soilNote}</span></td>
     </tr>
   `).join('');
   tbody.querySelectorAll('tr').forEach(tr => {
