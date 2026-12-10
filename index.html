@@ -785,12 +785,12 @@ const BRANCHES = [
     liuhai: '寅', liuhaiWhy: '寅把巳的六合夥伴「申」沖走了（寅申沖），所以寅巳相害' },
   { id: '午', el: 'fire',  yy: '陽', zodiac: '馬', season: '仲夏（正南）', trait: '盛夏烈火，熱情積極、行動派',
     chong: '子', chongType: '四正沖（桃花沖）', chongNote: '馬鼠相沖：正南火沖正北水，水火交戰、情緒起伏大',
-    liuhe: '未', liuheRes: '土／火', liuheNote: '午未合化土／火（生合）：日月之合，暖意融融、志同道合',
+    liuhe: '未', liuheRes: '火', liuheNote: '午未合化火（生合）：日月之合，暖意融融、志同道合',
     sanhe: ['寅','午','戌'], sanheEl: 'fire', sanheName: '寅午戌 合火局',
     liuhai: '丑', liuhaiWhy: '丑把午的六合夥伴「未」沖走了（丑未沖），所以丑午相害' },
   { id: '未', el: 'earth', yy: '陰', zodiac: '羊', season: '季夏（西南・燥土）', trait: '盛夏燥土（木庫），溫厚重情、能承火脆金',
     chong: '丑', chongType: '四庫沖（墓庫沖）', chongNote: '羊牛相沖：燥土沖濕土，內在拉扯、觀念分歧',
-    liuhe: '午', liuheRes: '土／火', liuheNote: '午未合化土／火（生合）：日月之合，暖意融融、志同道合',
+    liuhe: '午', liuheRes: '火', liuheNote: '午未合化火（生合）：日月之合，暖意融融、志同道合',
     sanhe: ['亥','卯','未'], sanheEl: 'wood', sanheName: '亥卯未 合木局',
     liuhai: '子', liuhaiWhy: '子把未的六合夥伴「午」沖走了（子午沖），所以子未相害' },
   { id: '申', el: 'metal', yy: '陽', zodiac: '猴', season: '孟秋（西南）', trait: '初秋剛金，機智反應快、好動',
@@ -1019,7 +1019,7 @@ const MINDMAP_DATA = {
             { id: 'dzh3', rel: 'liuhe', level: 3, title: `${tag('卯 兔','wood')} 🤝 ${tag('戌 狗','earth')} → 合化 ${tag('火','fire')}`, sub: '剋合：陰陽相吸、包容互補' },
             { id: 'dzh4', rel: 'liuhe', level: 3, title: `${tag('辰 龍','earth')} 🤝 ${tag('酉 雞','metal')} → 合化 ${tag('金','metal')}`, sub: '生合：土生金，默契相輔' },
             { id: 'dzh5', rel: 'liuhe', level: 3, title: `${tag('巳 蛇','fire')} 🤝 ${tag('申 猴','metal')} → 合化 ${tag('水','water')}`, sub: '刑合：相吸卻帶磨擦考驗' },
-            { id: 'dzh6', rel: 'liuhe', level: 3, title: `${tag('午 馬','fire')} 🤝 ${tag('未 羊','earth')} → 合化 ${tag('土／火','earth')}`, sub: '生合（日月之合）：暖意融融' }
+            { id: 'dzh6', rel: 'liuhe', level: 3, title: `${tag('午 馬','fire')} 🤝 ${tag('未 羊','earth')} → 合化 ${tag('火','fire')}`, sub: '生合（日月之合）：暖意融融' }
           ]
         },
         {
@@ -1742,7 +1742,7 @@ function buildPrintSheet() {
       <div class="print-box">
         <h2>四、十二地支六合・三合・六害</h2>
         <ul>
-          <li><strong>六合（橫向）</strong>：子丑合土、寅亥合木、卯戌合火、辰酉合金、巳申合水、午未合土火</li>
+          <li><strong>六合（橫向）</strong>：子丑合土、寅亥合木、卯戌合火、辰酉合金、巳申合水、午未合火</li>
           <li><strong>三合（正三角）</strong>：申子辰水局、亥卯未木局、寅午戌火局、巳酉丑金局（看中間字定五行）</li>
           <li><strong>六害（直向拆台）</strong>：子未害、丑午害、寅巳害、卯辰害、申亥害、酉戌害（沖掉六合夥伴即相害）</li>
         </ul>
