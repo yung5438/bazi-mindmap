@@ -615,47 +615,53 @@
     line-height: 1.5;
   }
 
-  /* ===== Mode 3: Ten Gods Visual Flashcards ===== */
+  /* ===== Mode 3: Ten Gods Single Infographic Spotlight ===== */
   .tg-wrap {
     flex: 1;
     overflow-y: auto;
-    padding: 18px 22px 40px;
-    max-width: 1280px;
+    padding: 14px 22px 40px;
+    max-width: 1120px;
     width: 100%;
     margin: 0 auto;
   }
-  .tg-hero {
-    display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-  @media (max-width: 900px) { .tg-hero { grid-template-columns: 1fr; } }
-  .tg-banner {
+  .tg-cheatsheet {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
+    border-radius: 12px;
+    padding: 9px 14px;
     box-shadow: var(--shadow);
+    margin-bottom: 12px;
   }
-  .tg-banner h2 {
-    font-size: 14.5px;
+  .tg-cheatsheet summary {
+    font-size: 13.5px;
     font-weight: 800;
-    margin-bottom: 8px;
+    cursor: pointer;
+    list-style: none;
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
   }
+  .tg-cheatsheet summary::-webkit-details-marker { display: none; }
+  .tg-cheatsheet-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 12px;
+  }
+  @media (max-width: 820px) { .tg-cheatsheet-body { grid-template-columns: 1fr; } }
   .tg-rule-row {
-    font-size: 13px;
-    margin-bottom: 6px;
-    line-height: 1.55;
+    font-size: 12.8px;
+    margin-bottom: 5px;
+    line-height: 1.5;
   }
   .tg-rhyme-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 6px 12px;
-    font-size: 12.8px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px 10px;
+    font-size: 12.5px;
   }
   .tg-rhyme-item {
     background: var(--surface-2);
@@ -663,24 +669,68 @@
     padding: 5px 9px;
     border-left: 3px solid var(--rel-shishen);
   }
-  .tg-toolbar {
+  .tg-nav-bar {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 10px 14px;
     box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
   }
+  .tg-selector-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tg-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tg-pill:hover { border-color: var(--accent); }
+  .tg-pill.active {
+    background: var(--rel-shishen);
+    border-color: var(--rel-shishen);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .tg-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+  .tg-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tg-counter {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    min-width: 44px;
+    text-align: center;
+  }
   .tg-quiz-btn {
     border: 1.5px solid var(--rel-shishen);
     background: var(--rel-shishen-bg);
     color: var(--rel-shishen);
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 999px;
     font-size: 12.5px;
     font-weight: 800;
@@ -692,81 +742,103 @@
     background: var(--rel-shishen);
     color: #fff;
   }
-  .tg-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  @media (max-width: 860px) { .tg-grid { grid-template-columns: 1fr; } }
-  .tg-card {
+  .tg-spotlight {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 15px 16px;
-    box-shadow: var(--shadow);
+    border-radius: 18px;
+    padding: 16px 18px 18px;
+    box-shadow: var(--shadow-lg);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-  }
-  .tg-card:hover {
-    box-shadow: var(--shadow-lg);
-    border-color: var(--accent);
-  }
-  .tg-card.quiz-masked { cursor: pointer; }
-  .tg-card-top {
-    display: flex;
-    align-items: center;
     gap: 14px;
   }
-  .tg-illus {
-    width: 78px;
-    height: 78px;
-    flex-shrink: 0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .tg-head-info { flex: 1; min-width: 0; }
-  .tg-title-line {
+  .tg-spot-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
     flex-wrap: wrap;
   }
-  .tg-name { font-size: 19px; font-weight: 900; }
+  .tg-spot-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tg-name { font-size: 24px; font-weight: 900; }
   .tg-fam-tag {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--surface-2);
     color: var(--text-muted);
     border: 1px solid var(--border);
   }
   .tg-persona {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--accent);
-    margin-top: 3px;
   }
-  .tg-img-story {
-    font-size: 12.2px;
-    color: var(--text-muted);
-    margin-top: 2px;
-    line-height: 1.45;
+  .tg-stage-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #faf6ee;
+  }
+  .tg-infographic-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+  }
+  .tg-spotlight.quiz-masked .tg-infographic-img {
+    filter: blur(18px);
+    opacity: 0.28;
+    cursor: pointer;
+  }
+  .tg-spotlight.quiz-masked .tg-pros-cons .tg-box {
+    filter: blur(8px);
+    opacity: 0.3;
+    user-select: none;
+  }
+  .tg-mask-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.25);
+    text-align: center;
+    padding: 20px;
+  }
+  [data-theme="dark"] .tg-mask-overlay { background: rgba(0, 0, 0, 0.35); }
+  .tg-spotlight.quiz-masked .tg-mask-overlay { display: flex; }
+  .tg-mask-pill {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--rel-shishen);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: var(--shadow-lg);
   }
   .tg-pros-cons {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    position: relative;
+    gap: 12px;
   }
-  @media (max-width: 520px) { .tg-pros-cons { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .tg-pros-cons { grid-template-columns: 1fr; } }
   .tg-box {
-    border-radius: 11px;
-    padding: 9px 11px;
-    font-size: 12.8px;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13.5px;
     line-height: 1.55;
     border: 1px solid transparent;
     transition: filter 0.2s, opacity 0.2s;
@@ -774,33 +846,47 @@
   .tg-box.pro { background: var(--wood-bg); border-color: var(--wood-bd); color: var(--text); }
   .tg-box.con { background: var(--fire-bg); border-color: var(--fire-bd); color: var(--text); }
   .tg-box-lbl {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     display: block;
   }
   .tg-box.pro .tg-box-lbl { color: var(--wood-fg); }
   .tg-box.con .tg-box-lbl { color: var(--fire-fg); }
-  .tg-card.quiz-masked .tg-pros-cons .tg-box {
-    filter: blur(7px);
-    opacity: 0.35;
-    user-select: none;
-  }
-  .tg-mask-tip {
+
+  /* Fullscreen Lightbox */
+  .tg-lightbox {
     display: none;
-    position: absolute;
+    position: fixed;
     inset: 0;
+    z-index: 100;
+    background: rgba(15, 15, 20, 0.9);
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--text);
-    background: rgba(255,255,255,0.22);
-    border-radius: 11px;
-    pointer-events: none;
+    padding: 20px;
+    cursor: zoom-out;
   }
-  [data-theme="dark"] .tg-mask-tip { background: rgba(0,0,0,0.25); }
-  .tg-card.quiz-masked .tg-mask-tip { display: flex; }
+  .tg-lightbox.open { display: flex; }
+  .tg-lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .tg-lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
 
   /* ===== Print Styles ===== */
   .print-only { display: none; }
@@ -904,18 +990,20 @@
       </div>
     </div>
   </section>
-  <!-- ===== MODE 3: TEN GODS VISUAL FLASHCARDS ===== -->
+  <!-- ===== MODE 3: TEN GODS SINGLE INFOGRAPHIC SPOTLIGHT ===== -->
   <section id="view-tengods" class="view">
     <div class="tg-wrap">
-      <div class="tg-hero">
-        <div class="tg-banner">
-          <h2>💡 3 秒背「喜用神」原則</h2>
-          <div class="tg-rule-row">🔥 <strong>身強（能量滿）</strong> → 喜 <strong>官殺・財星・食傷</strong>（剋、耗、洩，把能量變成就）</div>
-          <div class="tg-rule-row">🔋 <strong>身弱（能量少）</strong> → 喜 <strong>印星・比劫</strong>（生、扶，先找靠山與隊友補血）</div>
-          <div class="tg-rule-row" style="font-size:11.8px;color:var(--text-muted);margin-bottom:0;">※ 正格扶抑法通則；從格、專旺格等特別格局另依格局順勢取用。</div>
-        </div>
-        <div class="tg-banner">
-          <h2>🎵 60 秒順口溜總口訣（先背這 5 句！）</h2>
+      <details class="tg-cheatsheet">
+        <summary>
+          <span>💡 點此展開／收合：3 秒喜用原則 ＋ 60 秒 5 句順口溜總口訣</span>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">身強喜官殺財食傷・身弱喜印比</span>
+        </summary>
+        <div class="tg-cheatsheet-body">
+          <div>
+            <div class="tg-rule-row">🔥 <strong>身強（能量滿）</strong> → 喜 <strong>官殺・財星・食傷</strong>（剋、耗、洩，把能量變成就）</div>
+            <div class="tg-rule-row">🔋 <strong>身弱（能量少）</strong> → 喜 <strong>印星・比劫</strong>（生、扶，先找靠山與隊友補血）</div>
+            <div class="tg-rule-row" style="font-size:11.8px;color:var(--text-muted);margin-bottom:0;">※ 正格扶抑法通則；從格、專旺格等特別格局另依格局順勢取用。</div>
+          </div>
           <div class="tg-rhyme-list">
             <div class="tg-rhyme-item"><strong>官殺</strong>：正官守法怕太板，七殺威猛怕過激</div>
             <div class="tg-rhyme-item"><strong>印星</strong>：正印仁慈怕依賴，偏印鬼才怕孤疑</div>
@@ -924,25 +1012,26 @@
             <div class="tg-rhyme-item"><strong>比劫</strong>：比肩獨立怕固執，劫財社交怕衝動</div>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="tg-toolbar">
-        <div class="filter-pills" id="tgFamilyPills">
-          <button class="pill active" data-fam="all">全部十神（10）</button>
-          <button class="pill" data-fam="guansha">⚖️ 官殺（剋我）</button>
-          <button class="pill" data-fam="yinxing">☂️ 印星（生我）</button>
-          <button class="pill" data-fam="caixing">🏦 財星（我剋）</button>
-          <button class="pill" data-fam="shishang">🍵 食傷（我生）</button>
-          <button class="pill" data-fam="bijie">⛰️ 比劫（同我）</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="tg-quiz-btn" id="btnTgQuiz">🧠 開啟背誦遮罩（看圖默背）</button>
+      <div class="tg-nav-bar">
+        <div class="tg-selector-pills" id="tgSelectorPills"></div>
+        <div class="tg-nav-actions">
+          <button class="btn" id="btnTgPrev" title="上一個十神（鍵盤 ←）">⬅ 上一個</button>
+          <span class="tg-counter" id="tgCounter">1 / 10</span>
+          <button class="btn" id="btnTgNext" title="下一個十神（鍵盤 →）">下一個 ➡</button>
+          <button class="tg-quiz-btn" id="btnTgQuiz">🧠 背誦遮罩</button>
         </div>
       </div>
 
-      <div class="tg-grid" id="tgGrid"></div>
+      <div id="tgSpotlightMount"></div>
     </div>
   </section>
+
+  <div class="tg-lightbox" id="tgLightbox">
+    <button class="tg-lightbox-close" id="btnLightboxClose">✕ 關閉放大（Esc）</button>
+    <img id="tgLightboxImg" src="" alt="十神資訊圖表放大檢視" />
+  </div>
 </main>
 
 <!-- ===== PRINT-FRIENDLY CHEAT SHEET ===== -->
@@ -1979,156 +2068,186 @@ function renderElementPentagon(activeStemId) {
 }
 
 /* =========================================================
-   4.5 十神圖像記憶與背誦閃卡（模式三｜對齊講義 p60–p65）
+   4.5 十神資訊圖表單獨呈現與背誦遮罩（模式三｜對齊講義 p60–p65）
    ========================================================= */
 const TEN_GODS = [
   {
-    id: '正官', fam: 'guansha', famLabel: '官殺（剋我・異性）',
+    id: '正官', slug: 'zhengguan', fam: 'guansha', famLabel: '官殺（剋我・異性）',
     persona: '⚖️ 穿筆挺官服的天平法官',
-    story: '喜：公正威嚴受敬仰 ／ 忌：被厚重法條綁住手腳、不敢變通',
+    img: './assets/tengods/zhengguan.webp',
     proCond: '身強・不受破', pro: '品端善良・奉公守法・領導受敬',
-    conCond: '身弱・官太旺', con: '刻板保守・患得患失・優柔缺魄力',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#dbeafe"/><rect x="26" y="13" width="36" height="10" rx="3" fill="#1e3a8a"/><rect x="18" y="21" width="52" height="5" rx="2.5" fill="#1e40af"/><line x1="44" y1="31" x2="44" y2="70" stroke="#92400e" stroke-width="4" stroke-linecap="round"/><rect x="28" y="68" width="32" height="6" rx="3" fill="#92400e"/><line x1="20" y1="39" x2="68" y2="39" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/><path d="M20 39 L12 56 H28 Z" fill="none" stroke="#b45309" stroke-width="2.2"/><path d="M11 56 Q20 64 29 56 Z" fill="#f59e0b"/><path d="M68 39 L60 56 H76 Z" fill="none" stroke="#b45309" stroke-width="2.2"/><path d="M59 56 Q68 64 77 56 Z" fill="#f59e0b"/><circle cx="44" cy="39" r="4" fill="#d97706"/></svg>`
+    conCond: '身弱・官太旺', con: '刻板保守・患得患失・優柔缺魄力'
   },
   {
-    id: '七殺', fam: 'guansha', famLabel: '官殺（剋我・同性）',
+    id: '七殺', slug: 'qisha', fam: 'guansha', famLabel: '官殺（剋我・同性）',
     persona: '🗡️ 披風執劍的戰場猛將',
-    story: '喜：策馬領軍果斷打勝仗 ／ 忌：揮劍過猛、傷人傷己多波折',
+    img: './assets/tengods/qisha.webp',
     proCond: '身強為喜用', pro: '威權智謀・果斷堅毅・統御力強',
-    conCond: '身弱・殺太重', con: '剛烈報復・波折少貴人・陰沉好鬥',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#fee2e2"/><path d="M22 68 Q34 38 66 26 Q58 58 46 72 Z" fill="#dc2626" opacity="0.88"/><line x1="24" y1="64" x2="66" y2="20" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="28" y1="60" x2="66" y2="20" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/><line x1="25" y1="50" x2="38" y2="63" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="67" r="4.5" fill="#f59e0b"/><path d="M58 18 L68 18 L68 28" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>`
+    conCond: '身弱・殺太重', con: '剛烈報復・波折少貴人・陰沉好鬥'
   },
   {
-    id: '正印', fam: 'yinxing', famLabel: '印星（生我・異性）',
+    id: '正印', slug: 'zhengyin', fam: 'yinxing', famLabel: '印星（生我・異性）',
     persona: '☂️ 撐大傘捧書卷的慈母',
-    story: '喜：溫暖庇蔭、一生多貴人 ／ 忌：永遠躲傘下不肯走路、愛空想',
+    img: './assets/tengods/zhengyin.webp',
     proCond: '身弱為喜用', pro: '仁慈清高・學識耐性・一生多貴人',
-    conCond: '身強・印太多', con: '依賴空想・不善理財・愛面子遲鈍',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#e0f2fe"/><path d="M14 44 C14 22 74 22 74 44 Z" fill="#0284c7"/><path d="M44 22 L44 64 Q44 72 36 72" fill="none" stroke="#0369a1" stroke-width="4" stroke-linecap="round"/><rect x="46" y="50" width="24" height="20" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/><line x1="58" y1="50" x2="58" y2="70" stroke="#38bdf8" stroke-width="2"/><path d="M25 56 C25 52 31 52 31 56 C31 52 37 52 37 56 C37 61 31 65 31 65 C31 65 25 61 25 56 Z" fill="#f43f5e"/></svg>`
+    conCond: '身強・印太多', con: '依賴空想・不善理財・愛面子遲鈍'
   },
   {
-    id: '偏印', fam: 'yinxing', famLabel: '印星（生我・同性）',
+    id: '偏印', slug: 'pianyin', fam: 'yinxing', famLabel: '印星（生我・同性）',
     persona: '🦉 深夜點燈的貓頭鷹偵探',
-    story: '喜：暗夜銳眼看穿玄機獨樹一格 ／ 忌：獨窩角落多疑、愛鑽牛角尖',
+    img: './assets/tengods/pianyin.webp',
     proCond: '身弱為喜用', pro: '領悟應變・創意過人・獨樹一格',
-    conCond: '身強・印太多', con: '多疑孤僻・鑽牛角尖・缺耐性難處',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#ede9fe"/><ellipse cx="42" cy="48" rx="22" ry="25" fill="#5b21b6"/><path d="M24 27 L31 34 L21 38 Z" fill="#4c1d95"/><path d="M60 27 L53 34 L63 38 Z" fill="#4c1d95"/><circle cx="34" cy="43" r="8" fill="#fef08a"/><circle cx="50" cy="43" r="8" fill="#fef08a"/><circle cx="34" cy="43" r="3.5" fill="#1e1b4b"/><circle cx="50" cy="43" r="3.5" fill="#1e1b4b"/><polygon points="42,48 38,54 46,54" fill="#f59e0b"/><circle cx="67" cy="24" r="7" fill="#fde047" opacity="0.9"/></svg>`
+    conCond: '身強・印太多', con: '多疑孤僻・鑽牛角尖・缺耐性難處'
   },
   {
-    id: '正財', fam: 'caixing', famLabel: '財星（我剋・異性）',
+    id: '正財', slug: 'zhengcai', fam: 'caixing', famLabel: '財星（我剋・異性）',
     persona: '🏦 上鎖的厚實存錢筒',
-    story: '喜：一塊塊穩存成富、顧家守信 ／ 忌：抱緊存錢筒一毛不拔太保守',
+    img: './assets/tengods/zhengcai.webp',
     proCond: '身旺為喜神', pro: '勤儉守信・正直不投機・善理財積富',
-    conCond: '身弱・財太多', con: '過於吝嗇・保守缺進取・刻板無斷力',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#fef3c7"/><rect x="18" y="34" width="52" height="36" rx="8" fill="#d97706"/><rect x="33" y="40" width="22" height="4" rx="2" fill="#78350f"/><circle cx="44" cy="22" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2.2"/><text x="44" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">$</text><rect x="38" y="51" width="12" height="11" rx="2.5" fill="#fef08a" stroke="#78350f" stroke-width="2"/><path d="M40 51 V47 A4 4 0 0 1 48 47 V51" fill="none" stroke="#78350f" stroke-width="2"/></svg>`
+    conCond: '身弱・財太多', con: '過於吝嗇・保守缺進取・刻板無斷力'
   },
   {
-    id: '偏財', fam: 'caixing', famLabel: '財星（我剋・同性）',
+    id: '偏財', slug: 'piancai', fam: 'caixing', famLabel: '財星（我剋・同性）',
     persona: '⛵ 滿載金幣的商船大老闆',
-    story: '喜：順風掌舵豪爽抓大商機 ／ 忌：口袋破洞撒錢、不顧家多情',
+    img: './assets/tengods/piancai.webp',
     proCond: '身旺為喜神', pro: '善抓時機・積極敏銳・交際創大財',
-    conCond: '身弱為忌神', con: '揮霍不顧家・外緣多波折・用情不專',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#ffedd5"/><path d="M44 16 L44 54 L68 50 Z" fill="#f97316"/><path d="M41 22 L41 54 L23 50 Z" fill="#fb923c"/><path d="M16 56 H72 L64 68 H24 Z" fill="#9a3412"/><circle cx="24" cy="26" r="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.8"/><circle cx="66" cy="24" r="5" fill="#fbbf24" stroke="#b45309" stroke-width="1.8"/><path d="M12 72 Q26 66 40 72 T68 72 T80 72" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/></svg>`
+    conCond: '身弱為忌神', con: '揮霍不顧家・外緣多波折・用情不專'
   },
   {
-    id: '食神', fam: 'shishang', famLabel: '食傷（我生・同性）',
+    id: '食神', slug: 'shishen', fam: 'shishang', famLabel: '食傷（我生・同性）',
     persona: '🍵 笑臉品茶的福氣美食家',
-    story: '喜：衣食無憂、笑口常開人緣好 ／ 忌：躺平沙發只顧玩樂、失去鬥志',
+    img: './assets/tengods/shishen.webp',
     proCond: '為日主喜神', pro: '開朗溫和・謙虛寬大・不愁衣食得福祿',
-    conCond: '為日主忌神', con: '沉迷享樂・失去鬥志・空想脫離現實',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#dcfce7"/><path d="M22 40 H62 V54 C62 65 52 72 42 72 C32 72 22 65 22 54 Z" fill="#16a34a"/><path d="M62 44 H68 C73 44 73 56 68 56 H62" fill="none" stroke="#15803d" stroke-width="4"/><path d="M32 32 Q35 24 32 18" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><path d="M42 30 Q45 22 42 15" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><path d="M52 32 Q55 24 52 18" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><path d="M34 54 Q42 61 50 54" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>`
+    conCond: '為日主忌神', con: '沉迷享樂・失去鬥志・空想脫離現實'
   },
   {
-    id: '傷官', fam: 'shishang', famLabel: '食傷（我生・異性）',
+    id: '傷官', slug: 'shangguan', fam: 'shishang', famLabel: '食傷（我生・異性）',
     persona: '🔥 揮毫破框的搖滾藝術家',
-    story: '喜：火花四射、才華突破框架 ／ 忌：鼻孔朝天踩碎規矩、一意孤行',
+    img: './assets/tengods/shangguan.webp',
     proCond: '為日主喜用', pro: '多才敏銳・積極自信・有抱負意志堅',
-    conCond: '為日主忌神', con: '恃才傲物・一意孤行・不守法不擇手段',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#ffe4e6"/><rect x="18" y="22" width="46" height="46" rx="6" fill="none" stroke="#9f1239" stroke-width="3" stroke-dasharray="6 4"/><path d="M46 14 C58 28 68 38 60 56 C55 66 40 72 30 62 C22 54 28 38 38 34 C36 42 42 46 46 42 C52 36 48 24 46 14 Z" fill="#ef4444"/><path d="M44 36 C50 44 52 54 44 60 C38 60 36 52 44 36 Z" fill="#fde047"/><circle cx="70" cy="22" r="4" fill="#f97316"/><circle cx="74" cy="34" r="2.8" fill="#fbbf24"/></svg>`
+    conCond: '為日主忌神', con: '恃才傲物・一意孤行・不守法不擇手段'
   },
   {
-    id: '比肩', fam: 'bijie', famLabel: '比劫（同我・同性）',
+    id: '比肩', slug: 'bijian', fam: 'bijie', famLabel: '比劫（同我・同性）',
     persona: '⛰️ 獨自登頂的攀岩硬漢',
-    story: '喜：靠雙手硬實力獨立登頂 ／ 忌：硬撞山壁不聽勸、固執愛爭',
+    img: './assets/tengods/bijian.webp',
     proCond: '為日主喜神', pro: '自尊獨立・樂觀進取・意志堅強',
-    conCond: '為日主忌神', con: '剛愎自用・自我愛爭執・度量小外緣差',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#ccfbf1"/><polygon points="10,72 42,24 76,72" fill="#0f766e"/><polygon points="42,24 33,38 42,35 51,38" fill="#ffffff"/><line x1="42" y1="12" x2="42" y2="26" stroke="#134e4a" stroke-width="3" stroke-linecap="round"/><polygon points="42,12 60,17 42,22" fill="#f97316"/><polygon points="50,72 68,44 82,72" fill="#14b8a6" opacity="0.85"/></svg>`
+    conCond: '為日主忌神', con: '剛愎自用・自我愛爭執・度量小外緣差'
   },
   {
-    id: '劫財', fam: 'bijie', famLabel: '比劫（同我・異性）',
+    id: '劫財', slug: 'jiecai', fam: 'bijie', famLabel: '比劫（同我・異性）',
     persona: '🎭 手持雙面扇的江湖老大',
-    story: '喜：八面玲瓏、果斷得人緣 ／ 忌：對外撒錢請兄弟、對家擺臭臉',
+    img: './assets/tengods/jiecai.webp',
     proCond: '為日主喜神', pro: '心思敏捷・應變果斷・社交得人緣',
-    conCond: '為日主忌神', con: '野心大易敗・對外大方對家冷・衝動愛投機',
-    svg: `<svg viewBox="0 0 88 88" width="78" height="78"><rect width="88" height="88" rx="16" fill="#fce7f3"/><path d="M44 68 L14 34 A42 42 0 0 1 44 20 Z" fill="#db2777"/><path d="M44 68 L44 20 A42 42 0 0 1 74 34 Z" fill="#475569"/><circle cx="30" cy="36" r="2.8" fill="#fff"/><path d="M24 44 Q30 49 36 44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="58" cy="36" r="2.8" fill="#cbd5e1"/><line x1="52" y1="46" x2="64" y2="43" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="68" r="5" fill="#f59e0b"/></svg>`
+    conCond: '為日主忌神', con: '野心大易敗・對外大方對家冷・衝動愛投機'
   }
 ];
 
-let tgFamilyFilter = 'all';
+let tgActiveIdx = 0;
 let tgQuizMode = false;
-const tgRevealedSet = new Set();
+let tgRevealedCurrent = false;
 
-const tgGridEl = document.getElementById('tgGrid');
+const tgSelectorPills = document.getElementById('tgSelectorPills');
+const tgSpotlightMount = document.getElementById('tgSpotlightMount');
+const tgCounter = document.getElementById('tgCounter');
 const btnTgQuiz = document.getElementById('btnTgQuiz');
+const tgLightbox = document.getElementById('tgLightbox');
+const tgLightboxImg = document.getElementById('tgLightboxImg');
 
 function renderTenGods() {
-  const list = tgFamilyFilter === 'all' ? TEN_GODS : TEN_GODS.filter(x => x.fam === tgFamilyFilter);
-  tgGridEl.innerHTML = list.map(g => {
-    const masked = tgQuizMode && !tgRevealedSet.has(g.id);
-    return `
-      <div class="tg-card ${masked ? 'quiz-masked' : ''}" data-tg="${g.id}">
-        <div class="tg-card-top">
-          <div class="tg-illus">${g.svg}</div>
-          <div class="tg-head-info">
-            <div class="tg-title-line">
-              <span class="tg-name">${g.id}</span>
-              <span class="tg-fam-tag">${g.famLabel}</span>
-            </div>
-            <div class="tg-persona">${g.persona}</div>
-            <div class="tg-img-story">${g.story}</div>
-          </div>
+  // 10 顆快速切換鈕（每 2 顆同家族間加一條細分隔線）
+  tgSelectorPills.innerHTML = TEN_GODS.map((g, idx) => `
+    ${idx > 0 && idx % 2 === 0 ? '<span class="tg-sep"></span>' : ''}
+    <button class="tg-pill ${idx === tgActiveIdx ? 'active' : ''}" data-idx="${idx}">${g.id}</button>
+  `).join('');
+
+  tgCounter.textContent = `${tgActiveIdx + 1} / ${TEN_GODS.length}`;
+
+  const g = TEN_GODS[tgActiveIdx];
+  const masked = tgQuizMode && !tgRevealedCurrent;
+
+  tgSpotlightMount.innerHTML = `
+    <div class="tg-spotlight ${masked ? 'quiz-masked' : ''}" id="tgSpotlightCard">
+      <div class="tg-spot-head">
+        <div class="tg-spot-title-wrap">
+          <span class="tg-name">${g.id}</span>
+          <span class="tg-fam-tag">${g.famLabel}</span>
+          <span class="tg-persona">${g.persona}</span>
         </div>
-        <div class="tg-pros-cons">
-          <div class="tg-box pro">
-            <span class="tg-box-lbl">🌟 為喜用優點（${g.proCond}）</span>
-            ${g.pro}
-          </div>
-          <div class="tg-box con">
-            <span class="tg-box-lbl">⚠️ 為忌神缺點（${g.conCond}）</span>
-            ${g.con}
-          </div>
-          <div class="tg-mask-tip">👆 看圖默背完，點卡片翻開對答案</div>
+        <button class="btn" id="btnTgZoom">🔍 全螢幕放大圖表</button>
+      </div>
+
+      <div class="tg-stage-wrap" id="tgStageWrap">
+        <img class="tg-infographic-img" id="tgHeroImg" src="${g.img}" alt="${g.id}特性與喜忌優缺點資訊圖表" />
+        <div class="tg-mask-overlay" id="tgMaskOverlay">
+          <div class="tg-mask-pill">👆 先默背「${g.id}」的特性與喜忌優缺點，點此揭曉資訊圖表</div>
         </div>
       </div>
-    `;
-  }).join('');
+
+      <div class="tg-pros-cons">
+        <div class="tg-box pro">
+          <span class="tg-box-lbl">🌟 為喜用優點（${g.proCond}）</span>
+          ${g.pro}
+        </div>
+        <div class="tg-box con">
+          <span class="tg-box-lbl">⚠️ 為忌神缺點（${g.conCond}）</span>
+          ${g.con}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const heroImg = document.getElementById('tgHeroImg');
+  const maskOverlay = document.getElementById('tgMaskOverlay');
+  const btnZoom = document.getElementById('btnTgZoom');
+
+  function openZoom() {
+    if (tgQuizMode && !tgRevealedCurrent) {
+      tgRevealedCurrent = true;
+      renderTenGods();
+      return;
+    }
+    tgLightboxImg.src = g.img;
+    tgLightboxImg.alt = `${g.id} 資訊圖表`;
+    tgLightbox.classList.add('open');
+  }
+
+  heroImg.addEventListener('click', openZoom);
+  btnZoom.addEventListener('click', openZoom);
+  maskOverlay.addEventListener('click', () => {
+    tgRevealedCurrent = true;
+    renderTenGods();
+  });
 }
 
-document.getElementById('tgFamilyPills').addEventListener('click', (e) => {
-  const pill = e.target.closest('.pill');
-  if (!pill) return;
-  document.querySelectorAll('#tgFamilyPills .pill').forEach(p => p.classList.remove('active'));
-  pill.classList.add('active');
-  tgFamilyFilter = pill.dataset.fam;
+function selectTenGod(idx) {
+  tgActiveIdx = (idx + TEN_GODS.length) % TEN_GODS.length;
+  tgRevealedCurrent = false;
   renderTenGods();
+}
+
+tgSelectorPills.addEventListener('click', (e) => {
+  const pill = e.target.closest('.tg-pill');
+  if (pill) selectTenGod(Number(pill.dataset.idx));
 });
+document.getElementById('btnTgPrev').addEventListener('click', () => selectTenGod(tgActiveIdx - 1));
+document.getElementById('btnTgNext').addEventListener('click', () => selectTenGod(tgActiveIdx + 1));
 
 btnTgQuiz.addEventListener('click', () => {
   tgQuizMode = !tgQuizMode;
-  tgRevealedSet.clear();
+  tgRevealedCurrent = false;
   btnTgQuiz.classList.toggle('active', tgQuizMode);
-  btnTgQuiz.textContent = tgQuizMode ? '👀 關閉遮罩（顯示全部答案）' : '🧠 開啟背誦遮罩（看圖默背）';
+  btnTgQuiz.textContent = tgQuizMode ? '👀 關閉遮罩' : '🧠 背誦遮罩';
   renderTenGods();
 });
 
-tgGridEl.addEventListener('click', (e) => {
-  if (!tgQuizMode) return;
-  const card = e.target.closest('.tg-card');
-  if (!card) return;
-  const id = card.dataset.tg;
-  if (tgRevealedSet.has(id)) tgRevealedSet.delete(id);
-  else tgRevealedSet.add(id);
-  renderTenGods();
+tgLightbox.addEventListener('click', () => tgLightbox.classList.remove('open'));
+document.getElementById('btnLightboxClose').addEventListener('click', () => tgLightbox.classList.remove('open'));
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') tgLightbox.classList.remove('open');
+  if (!document.getElementById('view-tengods').classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') selectTenGod(tgActiveIdx - 1);
+  if (e.key === 'ArrowRight') selectTenGod(tgActiveIdx + 1);
 });
 
 /* =========================================================
