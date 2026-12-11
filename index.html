@@ -879,7 +879,7 @@
   }
   .tg-comic-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
     gap: 10px;
   }
   @media (max-width: 900px) { .tg-comic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -2935,6 +2935,14 @@ const TEN_GODS = [
     id: '七殺', slug: 'qisha', fam: 'guansha', famLabel: '官殺（剋我・同性）',
     persona: '🗡️ 披風執劍的戰場猛將',
     img: './assets/tengods/qisha.webp',
+    comics: [
+      './assets/tengods/qisha-comic/slide_01.webp',
+      './assets/tengods/qisha-comic/slide_02.webp',
+      './assets/tengods/qisha-comic/slide_03.webp',
+      './assets/tengods/qisha-comic/slide_04.webp',
+      './assets/tengods/qisha-comic/slide_05.webp',
+      './assets/tengods/qisha-comic/slide_06.webp'
+    ],
     proCond: '身強為喜用', pro: '威權智謀・果斷堅毅・統御力強',
     conCond: '身弱・殺太重', con: '剛烈報復・波折少貴人・陰沉好鬥'
   },
@@ -2942,6 +2950,13 @@ const TEN_GODS = [
     id: '正印', slug: 'zhengyin', fam: 'yinxing', famLabel: '印星（生我・異性）',
     persona: '☂️ 撐大傘捧書卷的慈母',
     img: './assets/tengods/zhengyin.webp',
+    comics: [
+      './assets/tengods/zhengyin-comic/slide_01.webp',
+      './assets/tengods/zhengyin-comic/slide_02.webp',
+      './assets/tengods/zhengyin-comic/slide_03.webp',
+      './assets/tengods/zhengyin-comic/slide_04.webp',
+      './assets/tengods/zhengyin-comic/slide_05.webp'
+    ],
     proCond: '身弱為喜用', pro: '仁慈清高・學識耐性・一生多貴人',
     conCond: '身強・印太多', con: '依賴空想・不善理財・愛面子遲鈍'
   },
@@ -2949,6 +2964,13 @@ const TEN_GODS = [
     id: '偏印', slug: 'pianyin', fam: 'yinxing', famLabel: '印星（生我・同性）',
     persona: '🦉 深夜點燈的貓頭鷹偵探',
     img: './assets/tengods/pianyin.webp',
+    comics: [
+      './assets/tengods/pianyin-comic/slide_01.webp',
+      './assets/tengods/pianyin-comic/slide_02.webp',
+      './assets/tengods/pianyin-comic/slide_03.webp',
+      './assets/tengods/pianyin-comic/slide_04.webp',
+      './assets/tengods/pianyin-comic/slide_05.webp'
+    ],
     proCond: '身弱為喜用', pro: '領悟應變・創意過人・獨樹一格',
     conCond: '身強・印太多', con: '多疑孤僻・鑽牛角尖・缺耐性難處'
   },
@@ -2963,6 +2985,13 @@ const TEN_GODS = [
     id: '偏財', slug: 'piancai', fam: 'caixing', famLabel: '財星（我剋・同性）',
     persona: '⛵ 滿載金幣的商船大老闆',
     img: './assets/tengods/piancai.webp',
+    comics: [
+      './assets/tengods/piancai-comic/slide_01.webp',
+      './assets/tengods/piancai-comic/slide_02.webp',
+      './assets/tengods/piancai-comic/slide_03.webp',
+      './assets/tengods/piancai-comic/slide_04.webp',
+      './assets/tengods/piancai-comic/slide_05.webp'
+    ],
     proCond: '身旺為喜神', pro: '善抓時機・積極敏銳・交際創大財',
     conCond: '身弱為忌神', con: '揮霍不顧家・外緣多波折・用情不專'
   },
@@ -2970,6 +2999,13 @@ const TEN_GODS = [
     id: '食神', slug: 'shishen', fam: 'shishang', famLabel: '食傷（我生・同性）',
     persona: '🍵 笑臉品茶的福氣美食家',
     img: './assets/tengods/shishen.webp',
+    comics: [
+      './assets/tengods/shishen-comic/slide_01.webp',
+      './assets/tengods/shishen-comic/slide_02.webp',
+      './assets/tengods/shishen-comic/slide_03.webp',
+      './assets/tengods/shishen-comic/slide_04.webp',
+      './assets/tengods/shishen-comic/slide_05.webp'
+    ],
     proCond: '為日主喜神', pro: '開朗溫和・謙虛寬大・不愁衣食得福祿',
     conCond: '為日主忌神', con: '沉迷享樂・失去鬥志・空想脫離現實'
   },
@@ -2977,6 +3013,13 @@ const TEN_GODS = [
     id: '傷官', slug: 'shangguan', fam: 'shishang', famLabel: '食傷（我生・異性）',
     persona: '🔥 揮毫破框的搖滾藝術家',
     img: './assets/tengods/shangguan.webp',
+    comics: [
+      './assets/tengods/shangguan-comic/slide_01.webp',
+      './assets/tengods/shangguan-comic/slide_02.webp',
+      './assets/tengods/shangguan-comic/slide_03.webp',
+      './assets/tengods/shangguan-comic/slide_04.webp',
+      './assets/tengods/shangguan-comic/slide_05.webp'
+    ],
     proCond: '為日主喜用', pro: '多才敏銳・積極自信・有抱負意志堅',
     conCond: '為日主忌神', con: '恃才傲物・一意孤行・不守法不擇手段'
   },
@@ -2984,6 +3027,13 @@ const TEN_GODS = [
     id: '比肩', slug: 'bijian', fam: 'bijie', famLabel: '比劫（同我・同性）',
     persona: '⛰️ 獨自登頂的攀岩硬漢',
     img: './assets/tengods/bijian.webp',
+    comics: [
+      './assets/tengods/bijian-comic/slide_01.webp',
+      './assets/tengods/bijian-comic/slide_02.webp',
+      './assets/tengods/bijian-comic/slide_03.webp',
+      './assets/tengods/bijian-comic/slide_04.webp',
+      './assets/tengods/bijian-comic/slide_05.webp'
+    ],
     proCond: '為日主喜神', pro: '自尊獨立・樂觀進取・意志堅強',
     conCond: '為日主忌神', con: '剛愎自用・自我愛爭執・度量小外緣差'
   },
@@ -2991,6 +3041,13 @@ const TEN_GODS = [
     id: '劫財', slug: 'jiecai', fam: 'bijie', famLabel: '比劫（同我・異性）',
     persona: '🎭 手持雙面扇的江湖老大',
     img: './assets/tengods/jiecai.webp',
+    comics: [
+      './assets/tengods/jiecai-comic/slide_01.webp',
+      './assets/tengods/jiecai-comic/slide_02.webp',
+      './assets/tengods/jiecai-comic/slide_03.webp',
+      './assets/tengods/jiecai-comic/slide_04.webp',
+      './assets/tengods/jiecai-comic/slide_05.webp'
+    ],
     proCond: '為日主喜神', pro: '心思敏捷・應變果斷・社交得人緣',
     conCond: '為日主忌神', con: '野心大易敗・對外大方對家冷・衝動愛投機'
   }
