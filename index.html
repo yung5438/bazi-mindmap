@@ -854,25 +854,116 @@
   .tg-box.pro .tg-box-lbl { color: var(--wood-fg); }
   .tg-box.con .tg-box-lbl { color: var(--fire-fg); }
 
+  /* Ten Gods Comic Section */
+  .tg-comic-section {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tg-comic-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tg-comic-title {
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tg-comic-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 900px) { .tg-comic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tg-comic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tg-comic-item {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+  .tg-comic-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+  }
+  .tg-comic-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tg-comic-cap {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 6px;
+    color: var(--text-muted);
+  }
+  .tg-spotlight.quiz-masked .tg-comic-section {
+    filter: blur(12px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
   /* Fullscreen Lightbox */
   .tg-lightbox {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(15, 15, 20, 0.9);
+    background: rgba(15, 15, 20, 0.92);
     align-items: center;
     justify-content: center;
+    flex-direction: column;
+    gap: 12px;
     padding: 20px;
     cursor: zoom-out;
   }
   .tg-lightbox.open { display: flex; }
   .tg-lightbox img {
-    max-width: 96vw;
-    max-height: 92vh;
+    max-width: 94vw;
+    max-height: 84vh;
     border-radius: 12px;
     box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    cursor: default;
   }
+  .tg-lightbox-nav {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: #fff;
+    cursor: default;
+  }
+  .tg-lightbox-nav.show { display: flex; }
+  .tg-lb-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tg-lb-btn:hover { background: rgba(255,255,255,0.3); }
+  .tg-lb-info { font-size: 13px; font-weight: 800; min-width: 72px; text-align: center; }
   .tg-lightbox-close {
     position: fixed;
     top: 16px;
@@ -1563,6 +1654,11 @@
   <div class="tg-lightbox" id="tgLightbox">
     <button class="tg-lightbox-close" id="btnLightboxClose">✕ 關閉放大（Esc）</button>
     <img id="tgLightboxImg" src="" alt="十神資訊圖表放大檢視" />
+    <div class="tg-lightbox-nav" id="tgLightboxNav">
+      <button class="tg-lb-btn" id="btnLbPrev">⬅ 上一頁</button>
+      <span class="tg-lb-info" id="tgLbInfo">1 / 5</span>
+      <button class="tg-lb-btn" id="btnLbNext">下一頁 ➡</button>
+    </div>
   </div>
 
   <!-- ===== MODE 4: SPECIAL PATTERNS (CONGWANG) ===== -->
@@ -2825,6 +2921,13 @@ const TEN_GODS = [
     id: '正官', slug: 'zhengguan', fam: 'guansha', famLabel: '官殺（剋我・異性）',
     persona: '⚖️ 穿筆挺官服的天平法官',
     img: './assets/tengods/zhengguan.webp',
+    comics: [
+      './assets/tengods/zhengguan-comic/slide_01.webp',
+      './assets/tengods/zhengguan-comic/slide_02.webp',
+      './assets/tengods/zhengguan-comic/slide_03.webp',
+      './assets/tengods/zhengguan-comic/slide_04.webp',
+      './assets/tengods/zhengguan-comic/slide_05.webp'
+    ],
     proCond: '身強・不受破', pro: '品端善良・奉公守法・領導受敬',
     conCond: '身弱・官太旺', con: '刻板保守・患得患失・優柔缺魄力'
   },
@@ -2896,6 +2999,8 @@ const TEN_GODS = [
 let tgActiveIdx = 0;
 let tgQuizMode = false;
 let tgRevealedCurrent = false;
+let lbGallery = [];
+let lbIdx = 0;
 
 const tgSelectorPills = document.getElementById('tgSelectorPills');
 const tgSpotlightMount = document.getElementById('tgSpotlightMount');
@@ -2903,18 +3008,40 @@ const tgCounter = document.getElementById('tgCounter');
 const btnTgQuiz = document.getElementById('btnTgQuiz');
 const tgLightbox = document.getElementById('tgLightbox');
 const tgLightboxImg = document.getElementById('tgLightboxImg');
+const tgLightboxNav = document.getElementById('tgLightboxNav');
+const tgLbInfo = document.getElementById('tgLbInfo');
+
+function openLightboxGallery(items, startIdx = 0) {
+  lbGallery = items;
+  lbIdx = startIdx;
+  updateLightboxView();
+  tgLightbox.classList.add('open');
+}
+
+function updateLightboxView() {
+  if (!lbGallery.length) return;
+  tgLightboxImg.src = lbGallery[lbIdx].src;
+  tgLightboxImg.alt = lbGallery[lbIdx].alt || '圖片放大檢視';
+  if (lbGallery.length > 1) {
+    tgLightboxNav.classList.add('show');
+    tgLbInfo.textContent = `第 ${lbIdx + 1} / ${lbGallery.length} 頁`;
+  } else {
+    tgLightboxNav.classList.remove('show');
+  }
+}
 
 function renderTenGods() {
-  // 10 顆快速切換鈕（每 2 顆同家族間加一條細分隔線）
+  // 10 顆快速切換鈕（每 2 顆同家族間加一條細分隔線；有附漫畫者加 📖 標記）
   tgSelectorPills.innerHTML = TEN_GODS.map((g, idx) => `
     ${idx > 0 && idx % 2 === 0 ? '<span class="tg-sep"></span>' : ''}
-    <button class="tg-pill ${idx === tgActiveIdx ? 'active' : ''}" data-idx="${idx}">${g.id}</button>
+    <button class="tg-pill ${idx === tgActiveIdx ? 'active' : ''}" data-idx="${idx}">${g.id}${g.comics && g.comics.length ? ' 📖' : ''}</button>
   `).join('');
 
   tgCounter.textContent = `${tgActiveIdx + 1} / ${TEN_GODS.length}`;
 
   const g = TEN_GODS[tgActiveIdx];
   const masked = tgQuizMode && !tgRevealedCurrent;
+  const hasComics = Array.isArray(g.comics) && g.comics.length > 0;
 
   tgSpotlightMount.innerHTML = `
     <div class="tg-spotlight ${masked ? 'quiz-masked' : ''}" id="tgSpotlightCard">
@@ -2944,6 +3071,23 @@ function renderTenGods() {
           ${g.con}
         </div>
       </div>
+
+      ${hasComics ? `
+        <div class="tg-comic-section">
+          <div class="tg-comic-head">
+            <div class="tg-comic-title">📖 ${g.id}速記漫畫（共 ${g.comics.length} 頁｜點擊任一頁可全螢幕翻頁連看）</div>
+            <button class="btn" id="btnReadComic">📖 全螢幕連看漫畫</button>
+          </div>
+          <div class="tg-comic-grid" id="tgComicGrid">
+            ${g.comics.map((src, i) => `
+              <div class="tg-comic-item" data-cidx="${i}">
+                <img src="${src}" alt="${g.id}速記漫畫 第 ${i + 1} 頁" loading="lazy" />
+                <div class="tg-comic-cap">第 ${i + 1} 頁</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
     </div>
   `;
 
@@ -2951,23 +3095,30 @@ function renderTenGods() {
   const maskOverlay = document.getElementById('tgMaskOverlay');
   const btnZoom = document.getElementById('btnTgZoom');
 
-  function openZoom() {
+  function openHeroZoom() {
     if (tgQuizMode && !tgRevealedCurrent) {
       tgRevealedCurrent = true;
       renderTenGods();
       return;
     }
-    tgLightboxImg.src = g.img;
-    tgLightboxImg.alt = `${g.id} 資訊圖表`;
-    tgLightbox.classList.add('open');
+    openLightboxGallery([{ src: g.img, alt: `${g.id} 資訊圖表` }], 0);
   }
 
-  heroImg.addEventListener('click', openZoom);
-  btnZoom.addEventListener('click', openZoom);
+  heroImg.addEventListener('click', openHeroZoom);
+  btnZoom.addEventListener('click', openHeroZoom);
   maskOverlay.addEventListener('click', () => {
     tgRevealedCurrent = true;
     renderTenGods();
   });
+
+  if (hasComics) {
+    const comicGallery = g.comics.map((src, i) => ({ src, alt: `${g.id}速記漫畫 第 ${i + 1} 頁` }));
+    document.getElementById('btnReadComic').addEventListener('click', () => openLightboxGallery(comicGallery, 0));
+    document.getElementById('tgComicGrid').addEventListener('click', (e) => {
+      const item = e.target.closest('.tg-comic-item');
+      if (item) openLightboxGallery(comicGallery, Number(item.dataset.cidx));
+    });
+  }
 }
 
 function selectTenGod(idx) {
@@ -2991,10 +3142,33 @@ btnTgQuiz.addEventListener('click', () => {
   renderTenGods();
 });
 
-tgLightbox.addEventListener('click', () => tgLightbox.classList.remove('open'));
+tgLightbox.addEventListener('click', (e) => {
+  if (e.target === tgLightbox) tgLightbox.classList.remove('open');
+});
 document.getElementById('btnLightboxClose').addEventListener('click', () => tgLightbox.classList.remove('open'));
+document.getElementById('btnLbPrev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  lbIdx = (lbIdx - 1 + lbGallery.length) % lbGallery.length;
+  updateLightboxView();
+});
+document.getElementById('btnLbNext').addEventListener('click', (e) => {
+  e.stopPropagation();
+  lbIdx = (lbIdx + 1) % lbGallery.length;
+  updateLightboxView();
+});
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') tgLightbox.classList.remove('open');
+  if (tgLightbox.classList.contains('open')) {
+    if (e.key === 'Escape') tgLightbox.classList.remove('open');
+    if (lbGallery.length > 1 && e.key === 'ArrowLeft') {
+      lbIdx = (lbIdx - 1 + lbGallery.length) % lbGallery.length;
+      updateLightboxView();
+    }
+    if (lbGallery.length > 1 && e.key === 'ArrowRight') {
+      lbIdx = (lbIdx + 1) % lbGallery.length;
+      updateLightboxView();
+    }
+    return;
+  }
   if (!document.getElementById('view-tengods').classList.contains('active')) return;
   if (e.key === 'ArrowLeft') selectTenGod(tgActiveIdx - 1);
   if (e.key === 'ArrowRight') selectTenGod(tgActiveIdx + 1);
